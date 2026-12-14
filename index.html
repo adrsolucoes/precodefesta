@@ -188,7 +188,7 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
  <div class="bl" style="left:62%;top:62%;width:30cqw;height:33cqw;background:radial-gradient(circle at 35% 30%,#fff6,#B7406A 40%,transparent 72%);animation-delay:-6s"></div>
  <div id="masc"></div>
  <div id="itens"></div>
- <div id="ph"><div id="scr"><div id="isl"></div><img id="shot" src="img/home.jpg" alt=""></div></div>
+ <div id="ph"><div id="scr"><div id="isl"></div><img id="shot" src="img/home.webp" alt=""></div></div>
  <div id="dim"></div>
  <div id="pops"></div>
  <div id="scrim"></div>
@@ -197,13 +197,13 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
  <div id="progw"><div id="prog"></div></div>
  <a id="pular" href="#">Ir direto para a oferta →</a>
  <button id="som" class="hide" aria-label="Som"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div id="capa"><div class="cbub">Oi, decoradora! <img class="emo" src="emoji/1f44b.png" alt="">&nbsp;Posso te fazer umas perguntas rápidas?</div>
+ <div id="capa"><div class="cbub">Oi, decoradora! <img class="emo" src="emoji/1f44b.webp" alt="">&nbsp;Posso te fazer umas perguntas rápidas?</div>
  <div class="cbot"><h1>Faça o orçamento de uma festa <em>só falando</em></h1><p class="csub">Deixa eu montar um app com a sua cara. Em 1 minuto.</p>
  <button class="bt gold big" id="cgo0">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><span class="csom"><i></i><i></i><i></i><i></i></span> Aumente o volume: vou conversar com você</div></div></div>
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <audio id="audn" preload="auto" playsinline></audio>
-<audio id="mus" src="audio/trilha.mp3" preload="auto" loop playsinline></audio>
+<audio id="mus" src="audio/trilha.mp3" preload="none" loop playsinline></audio>
 <script src="demo-dados.js"></script>
 <script src="motor.js"></script>
 <script src="mascote.js"></script>
@@ -285,7 +285,7 @@ Promise.all([fetch('img/rects.json').then(r=>r.json()).then(j=>RECTS=j).catch(()
  fetch('audio/sauda.json').then(r=>r.json()).then(j=>NOMES=j).catch(()=>{})]);
 /* ===== tela do celular, quadro e destaque ===== */
 const SHOTH={cli:1241,clipix:1632};
-function tela(n){const img=document.getElementById('shot');if(img.dataset.n===n)return;img.dataset.n=n;img.src='img/'+n+'.jpg';img.style.transform='';$$('#scr .ring').forEach(e=>e.remove())}
+function tela(n){const img=document.getElementById('shot');if(img.dataset.n===n)return;img.dataset.n=n;img.src='img/'+n+'.webp';img.style.transform='';$$('#scr .ring').forEach(e=>e.remove())}
 function rectOf(n,k){const R=RECTS[n];if(!R)return null;let r=R.rects[k];if(!r)return null;
  if(Array.isArray(r)){const l=Math.min(...r.map(x=>x.l)),t=Math.min(...r.map(x=>x.t)),rr=Math.max(...r.map(x=>x.l+x.w)),b=Math.max(...r.map(x=>x.t+x.h));r={l,t,w:rr-l,h:b-t}}
  const full=(SHOTH[n]||844)>844;return{l:r.l,t:full?r.t:r.t-R.scrollY,w:r.w,h:r.h}}
@@ -298,7 +298,7 @@ function foco(n,k){const r=rectOf(n,k);if(!r)return;tela(n);const shot=document.
  const pad=8,cw=r.w+pad*2,ch=r.h+pad*2,Z=Math.min(st.width*.88/cw,st.height*.34/ch,4),w=cw*Z,h=ch*Z,cx=st.width/2,cy=st.height*.36;
  $$('#pops .pop').forEach(e=>e.remove());
  const p=document.createElement('div');p.className='pop';const ih=SHOTH[n]||844;
- p.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;background-image:url(img/${n}.jpg);background-size:${390*Z}px ${ih*Z}px;background-position:${-(r.l-pad)*Z}px ${-(r.t-pad)*Z}px;opacity:0`;
+ p.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;background-image:url(img/${n}.webp);background-size:${390*Z}px ${ih*Z}px;background-position:${-(r.l-pad)*Z}px ${-(r.t-pad)*Z}px;opacity:0`;
  const sx=sb.left-st.left+(r.l+r.w/2)*Kp,sy=sb.top-st.top+(r.t-scroll+r.h/2)*Kp,ss=(r.w*Kp)/(r.w*Z);
  p.style.transform=`translate(${sx-cx}px,${sy-cy}px) scale(${ss})`;document.getElementById('pops').appendChild(p);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.opacity=1;p.style.transform='none';document.getElementById('dim').classList.add('on')}));
@@ -452,7 +452,7 @@ function nivel(){const tocando=(!audio.paused&&!audio.ended)||(!audioN.paused&&!
 const _cena2=cena;cena=async function(id){pose(POSE[id]||'oi');modo(PROVA[id]);return _cena2(id)};
 const _card=card;card=function(h){modo(false);document.getElementById('itens').innerHTML='';const el=_card(h);
  if(cur==='final')pose('festa');else if(cur==='teste')pose('mic');else if(cur==='viu'){}else if(/pergunta|tempo$|como|depois|sobrou|festas|mais/.test(cur))pose('pensa');else pose('oi');return el};
-const emoSrc=e=>'emoji/'+[...e.replace(/\uFE0F/g,'')].map(c=>c.codePointAt(0).toString(16)).join('-')+'.png';
+const emoSrc=e=>'emoji/'+[...e.replace(/\uFE0F/g,'')].map(c=>c.codePointAt(0).toString(16)).join('-')+'.webp';
 setTimeout(()=>{const all=new Set();Object.values(CENAS).forEach(c=>(c.itens||[]).forEach(f=>all.add(f[0])));OBJ.forEach(o=>all.add(o[0]));Object.values(CENAS).forEach(c=>c.depois&&c.depois.ops&&Array.isArray(c.depois.ops)&&c.depois.ops.forEach(o=>all.add(o[0])));all.forEach(e=>{const i=new Image();i.src=emoSrc(e)})},0);
 function emo(e){return `<img class="emo" src="${emoSrc(e)}" alt="" onerror="this.replaceWith(document.createTextNode('${e}'))">`}
 function item(f){const d=document.createElement('div');d.className='it';{const n=new Date();d.dataset.h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}d.innerHTML=`${emo(f[0])}<span>${esc(f[1])}</span>`;document.getElementById('itens').appendChild(d)}
@@ -467,5 +467,6 @@ document.getElementById('capa').onclick=()=>{const cp=document.getElementById('c
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}
  cena('abertura')};
 </script>
+<script>addEventListener("load",()=>setTimeout(()=>{const m=document.getElementById("mus");if(m&&m.readyState<2){m.preload="auto";m.load()}},1200))</script>
 </body>
 </html>

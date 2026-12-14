@@ -433,23 +433,23 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
  <div class="wrap" style="max-width:460px">
   <div class="ofc rv">
    <div class="ofbadge">Oferta especial de lançamento</div>
-   <img class="ofimg" src="imgp/kit.jpg" alt="O app Preço de Festa no celular" width="1200" height="900">
+   <img class="ofimg" src="imgp/kit.webp" alt="O app Preço de Festa no celular" width="1200" height="900">
    <h2 class="oft">App Preço de Festa</h2>
    <p class="ofp hide" id="ofp"></p>
    <div class="ofgrid">
-    <button type="button" class="ofi" data-k="voz"><img src="imgp/ic_voz.png" alt="" width="46" height="46"><span>Orçamento falando</span></button>
-    <button type="button" class="ofi" data-k="preco"><img src="imgp/ic_preco.png" alt="" width="46" height="46"><span>Preço certo</span></button>
-    <button type="button" class="ofi" data-k="cliente"><img src="imgp/ic_cliente.png" alt="" width="46" height="46"><span>Link pra cliente</span></button>
-    <button type="button" class="ofi" data-k="agenda"><img src="imgp/ic_agenda.png" alt="" width="46" height="46"><span>Agenda das peças</span></button>
+    <button type="button" class="ofi" data-k="voz"><img src="imgp/ic_voz.webp" alt="" width="46" height="46"><span>Orçamento falando</span></button>
+    <button type="button" class="ofi" data-k="preco"><img src="imgp/ic_preco.webp" alt="" width="46" height="46"><span>Preço certo</span></button>
+    <button type="button" class="ofi" data-k="cliente"><img src="imgp/ic_cliente.webp" alt="" width="46" height="46"><span>Link pra cliente</span></button>
+    <button type="button" class="ofi" data-k="agenda"><img src="imgp/ic_agenda.webp" alt="" width="46" height="46"><span>Agenda das peças</span></button>
    </div>
    <div class="ofmais">
     <div class="ofmt">+ tudo isso também</div>
     <div class="ofgrid s">
-     <button type="button" class="ofi" data-k="baloes"><img src="imgp/ic_baloes.png" alt="" width="46" height="46"><span>Calculadora de balões</span></button>
-     <button type="button" class="ofi" data-k="regiao"><img src="imgp/ic_regiao.png" alt="" width="46" height="46"><span>Preço da região</span></button>
-     <button type="button" class="ofi" data-k="aviso"><img src="imgp/ic_aviso.png" alt="" width="46" height="46"><span>Aviso da cliente</span></button>
-     <button type="button" class="ofi" data-k="termo"><img src="imgp/ic_termo.png" alt="" width="46" height="46"><span>Termo de reserva</span></button>
-     <button type="button" class="ofi" data-k="vitrine"><img src="imgp/ic_vitrine.png" alt="" width="46" height="46"><span>Vitrine online</span></button>
+     <button type="button" class="ofi" data-k="baloes"><img src="imgp/ic_baloes.webp" alt="" width="46" height="46"><span>Calculadora de balões</span></button>
+     <button type="button" class="ofi" data-k="regiao"><img src="imgp/ic_regiao.webp" alt="" width="46" height="46"><span>Preço da região</span></button>
+     <button type="button" class="ofi" data-k="aviso"><img src="imgp/ic_aviso.webp" alt="" width="46" height="46"><span>Aviso da cliente</span></button>
+     <button type="button" class="ofi" data-k="termo"><img src="imgp/ic_termo.webp" alt="" width="46" height="46"><span>Termo de reserva</span></button>
+     <button type="button" class="ofi" data-k="vitrine"><img src="imgp/ic_vitrine.webp" alt="" width="46" height="46"><span>Vitrine online</span></button>
     </div>
    </div>
    <p class="ofdet">Toque num item para ver o que vem</p>
@@ -581,7 +581,7 @@ const KD={
  termo:{n:'Termo de reserva',img:'doc',l:['<b>Termo de reserva pronto</b> com as suas regras','Sinal, data, <b>devolução e peças</b> tudo escrito','Sai com a <b>sua logo</b>, em PDF, para mandar no WhatsApp']},
  vitrine:{n:'Vitrine online',img:'vitrine',l:['Um link com os seus <b>kits e o preço "a partir de"</b>','<b>Fotos das festas</b> que você já fez e as <b>datas livres</b>','Para pôr na <b>bio do Instagram</b> e mandar para quem pergunta']}};
 const kd=$('#kd');let kdLast=null;
-function kdOpen(k){const d=KD[k];if(!d)return;$('#kdimg').src='imgp/kd_'+k+'.jpg';$('#kdimg').alt=d.n;$('#kdn').textContent=d.n;$('#kdl').innerHTML=d.l.map(x=>'<li><span>'+x+'</span></li>').join('');kd.classList.add('on');document.body.style.overflow='hidden';kdLast=k}
+function kdOpen(k){const d=KD[k];if(!d)return;$('#kdimg').src='imgp/kd_'+k+'.webp';$('#kdimg').alt=d.n;$('#kdn').textContent=d.n;$('#kdl').innerHTML=d.l.map(x=>'<li><span>'+x+'</span></li>').join('');kd.classList.add('on');document.body.style.overflow='hidden';kdLast=k}
 function kdClose(){kd.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('.ofi').forEach(b=>b.addEventListener('click',()=>kdOpen(b.dataset.k)));
 {const ob=document.querySelector('.ofc .ofbtn');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ob.classList.add('vis');io.disconnect()}}),{threshold:.6});io.observe(ob)}else ob.classList.add('vis')}
@@ -600,7 +600,7 @@ const AS=[
  {img:'financeiro',t:['O dinheiro do mês,','sem caderno'],h:'Dinheiro e meta',d:'O que entrou, o que falta receber e quanto ficou no seu bolso. Com a meta do mês e quantas festas faltam para bater.',c:[['Quanto ficou no seu bolso','r',.74,.39,.30],['Faturamento das festas','l',.26,.39,.48],['Meta do mês','l',.4,.76,.72]],k:['Sinal, restante e recibo de cada festa','Cobrança de quem está atrasado','Relatório do mês']}
 ];
 function asHTML(a){
- return`<div class="as"><div class="pan"><div class="ptt">${a.t[0]}<span>${a.t[1]}</span></div><div class="ph2"><img src="imgp/${a.img}.jpg" alt="Tela do app: ${a.h}" width="390" height="844" loading="lazy"></div><svg class="ln" viewBox="0 0 100 125" preserveAspectRatio="none"></svg>${a.c.map(c=>`<div class="co ${c[1]}" data-x="${c[2]}" data-y="${c[3]}" style="top:${c[4]*100}%">${c[0]}</div>`).join('')}</div>
+ return`<div class="as"><div class="pan"><div class="ptt">${a.t[0]}<span>${a.t[1]}</span></div><div class="ph2"><img src="imgp/${a.img}.webp" alt="Tela do app: ${a.h}" width="390" height="844" loading="lazy"></div><svg class="ln" viewBox="0 0 100 125" preserveAspectRatio="none"></svg>${a.c.map(c=>`<div class="co ${c[1]}" data-x="${c[2]}" data-y="${c[3]}" style="top:${c[4]*100}%">${c[0]}</div>`).join('')}</div>
  <div class="ab"><h3>${a.h}</h3><p>${a.d}</p><ul>${a.k.map(k=>`<li><i>✓</i><span>${k}</span></li>`).join('')}</ul></div></div>`}
 (()=>{const M=window.PF_M;if(!M)return;const P={some:'aprovou',desconto:'preco',fecha:'preco',cabeca:'preco',zap:'cliente',planilha:'voz'};const want=P[M.depois]||P[M.como];const i=AS.findIndex(a=>a.img===want);if(i>0)AS.unshift(AS.splice(i,1)[0])})();
 const ac=$('#ac');ac.innerHTML=AS.map(asHTML).join('');
