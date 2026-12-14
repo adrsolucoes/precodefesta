@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preço de Festa · VSL com mascote</title>
+<meta name="theme-color" content="#1D0B13">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Serif;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+:root{--gold:#FFD27A;--gold2:#E2B54E;--wine:#952249;--deep:#1D0B13}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0E0409;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff}
+#vsl{position:fixed;left:50%;top:0;bottom:0;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));overflow:hidden;
+ background:radial-gradient(120% 70% at 50% 8%,#8E2150 0%,#5A1230 38%,#2A0A18 70%,#170610 100%);container-type:size}
+.bl{position:absolute;border-radius:50%;filter:blur(8px);opacity:.5;animation:fl 9s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4cqh)}}
+/* celular */
+#ph{position:absolute;left:50%;top:5cqh;width:58cqw;aspect-ratio:900/1913;transform:translateX(-50%);border-radius:7.5cqw;background:#120609;padding:.95cqw;box-shadow:0 5cqh 9cqh -2cqh rgba(0,0,0,.75),0 0 0 .3cqw #3a1524;transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .4s}
+#scr{position:relative;width:100%;height:100%;border-radius:6.6cqw;overflow:hidden;background:#F3F0F1}
+#scr img{position:absolute;left:0;top:0;width:100%;transition:opacity .25s}
+#isl{position:absolute;left:50%;top:1.6%;width:26%;height:3.2%;transform:translateX(-50%);border-radius:99px;background:#0b0306;z-index:3}
+.ring{position:absolute;border:.7cqw solid var(--gold2);border-radius:2.2cqw;box-shadow:0 0 0 .8cqw rgba(226,181,78,.22),0 0 3cqw rgba(226,181,78,.45);z-index:4;animation:rg .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rg{from{transform:scale(1.18);opacity:0}}
+#dim{position:absolute;inset:0;background:rgba(23,6,16,.62);opacity:0;transition:opacity .35s;pointer-events:none}
+#dim.on{opacity:1}
+.pop{transition:transform .55s cubic-bezier(.2,.9,.3,1),opacity .3s!important;position:absolute;border-radius:3cqw;background-color:#fff;background-repeat:no-repeat;border:.6cqw solid var(--gold2);box-shadow:0 5cqh 9cqh -3cqh rgba(0,0,0,.8),0 0 0 1cqw rgba(226,181,78,.18);transition:transform .55s cubic-bezier(.2,.9,.3,1);transform-origin:50% 50%;pointer-events:none}
+
+
+#itens{position:absolute;z-index:9;left:5cqw;right:12cqw;top:46cqh;display:flex;flex-direction:column;align-items:flex-start;gap:1cqh;pointer-events:none;transition:opacity .3s}
+#vsl.prova #itens{opacity:0}
+.it{position:relative;display:flex;align-items:center;gap:2.2cqw;max-width:100%;background:#fff;color:#111b21;border-radius:0 3.2cqw 3.2cqw 3.2cqw;padding:1.3cqh 3.2cqw 1.3cqh 2.6cqw;font:500 4.2cqw/1.25 Inter;box-shadow:0 .4cqh 1cqh rgba(0,0,0,.25);animation:itin .4s cubic-bezier(.2,.9,.3,1) both;transform-origin:0 0}
+.it::before{content:'';position:absolute;left:-2cqw;top:0;border-top:2.2cqw solid #fff;border-left:2.2cqw solid transparent}
+.it+.it{border-radius:3.2cqw}.it+.it::before{display:none}
+.it::after{content:attr(data-h);font:400 2.7cqw Inter;color:#667781;align-self:flex-end;margin-left:2cqw;white-space:nowrap}
+.emo{width:5.6cqw;height:5.6cqw;flex:none;object-fit:contain}
+.bt .emo{width:6.4cqw;height:6.4cqw;margin-right:1.2cqw}
+@keyframes itin{from{opacity:0;transform:scale(.6)}}
+
+/* progresso, pausa, atalho */
+#progw{position:absolute;left:0;right:0;top:0;height:.9cqw;background:rgba(255,255,255,.08);z-index:26}
+#prog{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:0 50%;transform:scaleX(.04);transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+#pausa{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(14,4,9,.55);color:#fff;font:600 4.4cqw Inter}
+#pausa div{display:flex;flex-direction:column;align-items:center;gap:3cqw}
+#pausa i{width:20cqw;height:20cqw;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#F5CF6B,#C9962B);color:#2A1404;font-style:normal;font-size:8cqw}
+#pular{position:absolute;z-index:26;left:4cqw;top:3.4cqw;font:600 3.3cqw Inter;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(29,8,16,.6);padding:1.6cqw 3cqw;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .4s}
+#pular.on{opacity:1;pointer-events:auto}
+/* frases prontas */
+.ou{display:flex;align-items:center;gap:3cqw;margin:3.4cqw 0 1cqw;color:rgba(255,255,255,.55);font:500 3.2cqw Inter}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.18)}
+.hint b{color:#fff}
+.prontas{display:flex;flex-direction:column;gap:1.6cqw;margin-top:2cqw}
+.pr{display:flex;align-items:center;gap:2.4cqw;text-align:left;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:3.4cqw;padding:2.4cqw 3cqw;font:500 3.6cqw/1.3 Inter;cursor:pointer}
+.pr .emo{width:5cqw;height:5cqw}
+/* calculadora */
+.sl{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;font:600 4cqw Inter;margin-top:3.5cqw}
+.sl small{font-weight:400;font-size:3.1cqw;color:rgba(255,255,255,.6)}
+.sl b{font:700 5.4cqw Sora;color:var(--gold)}
+.card input[type=range]{width:100%;margin-top:2cqw;accent-color:var(--gold2);height:6cqw}
+.cres{margin-top:4cqw;border-radius:4cqw;background:rgba(255,255,255,.06);border:1.5px dashed rgba(226,181,78,.55);padding:4cqw;display:flex;justify-content:space-between;align-items:flex-end}
+.cres small{opacity:.85;font-size:3.3cqw;display:block}.cres b{font:700 7.6cqw Sora}.cres .r{text-align:right}.cres b{color:#fff}.cres .r b{font-size:5.4cqw;color:#FFE29A}
+/* orçamento como a cliente vê */
+.cli{background:#fff;color:#2a0a17;border-radius:4.5cqw;padding:4cqw;margin:-1cqw}
+.clih{display:flex;align-items:center;gap:3cqw;margin-bottom:3cqw}.clih b{display:block;font:700 4.4cqw Sora}.clih small{font-size:3.3cqw;color:#7a5a66}
+.clih .lg{width:11cqw;height:11cqw;border-radius:3cqw;background:#f6e7ee;display:grid;place-items:center}.clih .lg .emo{width:7cqw;height:7cqw}
+.pk{width:100%;display:flex;justify-content:space-between;align-items:center;border:2px solid #eee;background:#fff;border-radius:3.4cqw;padding:3cqw 3.4cqw;margin-top:2cqw;font:500 4cqw Inter;color:#2a0a17;cursor:pointer;text-align:left}
+.pk b{font-weight:700}.pk em{font-style:normal;margin-left:2cqw;font:700 2.8cqw Inter;background:#E2B54E;color:#fff;padding:.6cqw 2cqw;border-radius:99px;vertical-align:.4cqw}.pk i{font-style:normal;font-weight:600;color:#952249}
+.pk.on{border-color:#952249;box-shadow:0 0 0 1cqw rgba(149,34,73,.12)}
+.ap{width:100%;margin-top:3.4cqw;border:0;border-radius:3.4cqw;background:#25D366;color:#fff;font:700 4.4cqw Inter;min-height:12cqw;cursor:pointer}
+.clif{text-align:center;font-size:3cqw;color:#9a7d88;margin-top:2.4cqw}
+.push{position:absolute;z-index:45;left:4cqw;right:4cqw;top:11cqw;display:flex;gap:3cqw;align-items:center;background:rgba(255,255,255,.96);color:#111;border-radius:5cqw;padding:3.4cqw 4cqw;box-shadow:0 2cqh 5cqh rgba(0,0,0,.45);animation:pushin .5s cubic-bezier(.2,.9,.3,1) both;transition:transform .45s,opacity .45s}
+.push .emo{width:9cqw;height:9cqw}.push b{display:block;font:700 4.2cqw Inter}.push small{font-size:3.4cqw;color:#555}
+.push.sai{transform:translateY(-150%);opacity:0}
+@keyframes pushin{from{transform:translateY(-150%)}}
+/* cartão final */
+.ctal{display:flex;align-items:center;gap:2.6cqw;background:rgba(255,255,255,.07);border-radius:3cqw;padding:2.2cqw 3cqw;margin-top:1.8cqw;font:500 3.9cqw Inter}
+.ctal b{color:var(--gold)}
+
+#load{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;padding:0 10cqw;background:radial-gradient(120% 70% at 50% 30%,#8E2150 0%,#5A1230 40%,#1a0711 100%);animation:fadein .4s both}
+@keyframes fadein{from{opacity:0}}
+.ldm{width:46cqw}.ldm svg{width:100%;height:auto}
+#load h3{font:700 7cqw/1.15 Sora;text-align:center;letter-spacing:-.02em}#load h3 em{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
+.ldb{width:100%;height:3.2cqw;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ldb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:0 50%;transform:scaleX(0);border-radius:99px}
+.ldp{width:100%;display:flex;gap:3cqw;align-items:baseline;font:500 4cqw/1.3 Inter;color:rgba(255,255,255,.85)}.ldp b{font:700 4.6cqw Sora;color:var(--gold);min-width:12cqw}
+.ldp span{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}.ldp span.in{animation:up .4s cubic-bezier(.2,.9,.3,1) both}
+/* resposta escolhida (bolha) */
+.bolha{position:absolute;z-index:22;right:6cqw;top:40cqh;max-width:70cqw;background:#d9fdd3;color:#111b21;font:500 4.3cqw/1.3 Inter;padding:1.4cqh 3.4cqw;border-radius:3.2cqw 0 3.2cqw 3.2cqw;box-shadow:0 .4cqh 1cqh rgba(0,0,0,.25);animation:itin .35s cubic-bezier(.2,.9,.3,1) both;transform-origin:100% 0;transition:opacity .5s,transform .5s}
+.bolha::before{content:'';position:absolute;right:-2cqw;top:0;border-top:2.2cqw solid #d9fdd3;border-right:2.2cqw solid transparent}
+.bolha::after{content:'✓✓';font:600 2.8cqw Inter;color:#53bdeb;margin-left:2cqw;letter-spacing:-.4cqw}
+.bolha.sai{opacity:0;transform:translateY(-3cqh)}
+/* mascote */
+#masc{position:absolute;z-index:8;left:50%;top:7cqh;width:50cqw;transform:translateX(-50%);transition:left .6s cubic-bezier(.2,.9,.3,1),top .6s cubic-bezier(.2,.9,.3,1),width .6s cubic-bezier(.2,.9,.3,1),transform .6s cubic-bezier(.2,.9,.3,1);pointer-events:none;filter:drop-shadow(0 2cqh 3cqh rgba(0,0,0,.35))}
+#masc svg{width:100%;height:auto;display:block}
+#masc.troca svg{animation:mpop .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes mpop{from{transform:scale(.9)}}
+#vsl.prova #masc{left:2cqw;top:57cqh;width:27cqw;transform:none}
+#ph{transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .45s,left .6s cubic-bezier(.2,.9,.3,1)}
+#vsl:not(.prova) #ph{transition:transform .5s,opacity .2s,left .5s;opacity:0;transform:translateX(-50%) scale(.86) translateY(6cqh)}
+#vsl.prova #ph{left:57%}
+/* legenda */
+#scrim{position:absolute;left:0;right:0;bottom:0;height:42cqh;background:linear-gradient(180deg,transparent,rgba(23,6,16,.78) 45%,rgba(23,6,16,.96));pointer-events:none}
+#cap{position:absolute;left:5cqw;right:5cqw;top:77cqh;text-align:center;font:700 7.4cqw/1.14 Sora,sans-serif;letter-spacing:-.02em;text-shadow:0 .6cqh 2cqh rgba(0,0,0,.55);pointer-events:none;min-height:18cqh}
+#cap span{transition:color .12s}#cap span.on{color:var(--gold)}
+#cap .nm{color:var(--gold)}
+/* cartões de clique */
+.card{position:absolute;left:4cqw;right:4cqw;bottom:4cqh;z-index:20;background:rgba(29,8,16,.94);border:1px solid rgba(226,181,78,.35);border-radius:6cqw;padding:5cqw;box-shadow:0 -2cqh 6cqh rgba(0,0,0,.45);animation:up .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes up{from{transform:translateY(30%);opacity:0}}
+.card h3{font:700 6.2cqw/1.15 Sora,sans-serif;letter-spacing:-.02em;margin-bottom:4cqw;text-align:center}
+.card h3 em{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
+.in{width:100%;min-height:13cqw;border-radius:4cqw;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:600 5.2cqw Inter;padding:0 4.5cqw;outline:none}
+.in:focus{border-color:var(--gold2)}
+.bt{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:2.5cqw;width:100%;min-height:13.5cqw;margin-top:3cqw;border:0;border-radius:4cqw;font:700 4.8cqw Inter;cursor:pointer;color:#fff;background:linear-gradient(150deg,#C14A75,#952249 55%,#5E1330);box-shadow:0 2cqh 4cqh -2cqh #952249}
+.bt.big{min-height:16cqw;font-size:5.4cqw;margin-top:4cqw;box-shadow:0 2cqh 4cqh -1.5cqh rgba(245,207,107,.55)}
+.bt.gold{background:linear-gradient(150deg,#F5CF6B,#C9962B);color:#2A1404}
+.bt.op{justify-content:flex-start;text-align:left;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);box-shadow:none;font-weight:600;padding:0 4.5cqw}
+.bt.op:active{border-color:var(--gold2)}
+.bt.gh{background:transparent;box-shadow:none;color:rgba(255,255,255,.75);font-weight:600;min-height:10cqw}
+.bt svg{width:6cqw;height:6cqw;flex:none}
+.mic{width:22cqw;height:22cqw;border-radius:50%;border:0;margin:1cqw auto 3cqw;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#C14A75,#952249 55%,#5E1330);box-shadow:0 2cqh 5cqh -1.5cqh #952249;cursor:pointer}
+.mic svg{width:10cqw;height:10cqw}.mic.on{animation:pl 1.2s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(226,181,78,.55)}100%{box-shadow:0 0 0 7cqw transparent}}
+.hint{font-size:3.6cqw;color:rgba(255,255,255,.65);text-align:center;line-height:1.4}
+textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:none;margin-top:2cqw}
+.chips{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:3cqw}
+.chips span{background:rgba(255,255,255,.1);border-radius:3cqw;padding:1.6cqw 2.6cqw;font:600 3.6cqw/1.25 Inter;animation:up .35s both}
+.chips small{display:block;font-size:2.5cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.res{margin-top:3cqw;border-radius:4cqw;background:linear-gradient(150deg,#C14A75,#952249 55%,#5E1330);padding:4cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
+.res small{opacity:.85;font-size:3.4cqw;display:block}.res b{font:700 8cqw Sora;letter-spacing:-.02em}.res .r{text-align:right}.res .r b{font-size:5.4cqw;color:#FFE29A}
+/* capa */
+#capa{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;padding:0 7cqw 8cqh;cursor:pointer;background:linear-gradient(180deg,transparent 0%,transparent 42%,rgba(23,6,16,.75) 58%,rgba(14,4,9,.97) 78%)}
+#capa h1{font:700 8.2cqw/1.1 Sora;letter-spacing:-.02em;text-align:center}
+#capa h1 em{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
+.csub{font-size:4.2cqw;line-height:1.4;color:rgba(255,255,255,.8);text-align:center;margin-top:2.4cqh}
+.cbub{position:absolute;left:8cqw;right:14cqw;top:40cqh;background:#fff;color:#111b21;border-radius:0 3.6cqw 3.6cqw 3.6cqw;padding:2.4cqw 3.6cqw;font:500 4.3cqw/1.35 Inter;box-shadow:0 .5cqh 1.4cqh rgba(0,0,0,.3);animation:itin .5s .5s cubic-bezier(.2,.9,.3,1) both;transform-origin:0 0}
+.cbub::before{content:'';position:absolute;left:-2.2cqw;top:0;border-top:2.4cqw solid #fff;border-left:2.4cqw solid transparent}
+.cbub .emo{width:5cqw;height:5cqw;vertical-align:-1cqw}
+.cmic{text-align:center;margin-top:2.4cqh;font:500 3.6cqw Inter;color:rgba(255,255,255,.65)}.cmic .emo{width:4.4cqw;height:4.4cqw;vertical-align:-.9cqw}
+#cgo0{animation:pp 1.8s ease-in-out infinite}
+#som{position:absolute;right:3cqw;top:3cqw;z-index:25;width:11cqw;height:11cqw;border-radius:50%;border:0;background:rgba(29,8,16,.7);color:#fff;display:grid;place-items:center}
+#som svg{width:5.5cqw;height:5.5cqw}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="vsl">
+ <div class="bl" style="left:-6%;top:14%;width:26cqw;height:29cqw;background:radial-gradient(circle at 35% 30%,#fff8,#E8A3BC 40%,transparent 72%)"></div>
+ <div class="bl" style="right:-8%;top:30%;width:22cqw;height:25cqw;background:radial-gradient(circle at 35% 30%,#fff8,#E2B54E 40%,transparent 72%);animation-delay:-3s"></div>
+ <div class="bl" style="left:62%;top:62%;width:30cqw;height:33cqw;background:radial-gradient(circle at 35% 30%,#fff6,#B7406A 40%,transparent 72%);animation-delay:-6s"></div>
+ <div id="masc"></div>
+ <div id="itens"></div>
+ <div id="ph"><div id="scr"><div id="isl"></div><img id="shot" src="img/home.jpg" alt=""></div></div>
+ <div id="dim"></div>
+ <div id="pops"></div>
+ <div id="scrim"></div>
+ <div id="cap"></div>
+ <div id="cards"></div>
+ <div id="progw"><div id="prog"></div></div>
+ <a id="pular" href="#">Ir direto para a oferta →</a>
+ <button id="som" class="hide" aria-label="Som"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div id="capa"><div class="cbub">Oi, decoradora! <img class="emo" src="emoji/1f44b.png" alt="">&nbsp;Posso te fazer umas perguntas rápidas?</div>
+ <div class="cbot"><h1>Faça o orçamento de uma festa <em>só falando</em></h1><p class="csub">Você testa o app com a sua voz e ainda descobre quanto escapa do seu bolso. Leva uns 3 minutos.</p>
+ <button class="bt gold big" id="cgo0">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><img class="emo" src="emoji/1f50a.png" alt=""> Com som · grátis · sem cadastro</div></div></div>
+</div>
+<audio id="aud" preload="auto" playsinline></audio>
+<audio id="audn" preload="auto" playsinline></audio>
+<script src="demo-dados.js"></script>
+<script src="motor.js"></script>
+<script src="mascote.js"></script>
+<script>
+/* ===== configure antes de publicar ===== */
+const CONF={
+ oferta:'oferta.html',   // página curta da oferta (o botão final leva para ela, com o nome e as UTMs)
+ clarity:''              // ID do Microsoft Clarity (opcional)
+};
+/* ===================================== */
+S=window.DEMO_S;
+const $$=s=>[...document.querySelectorAll(s)];
+const ICO={mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>',
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ bal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.6 0-6 2.8-6 6.2 0 3.8 3 7 6 7s6-3.2 6-7C18 5.8 15.6 3 12 3z"/><path d="m11 16.2-.8 1.8h3.6l-.8-1.8M12 18c0 1.5-1.5 2-1.5 3"/></svg>'};
+/* ===== roteiro ===== */
+const PRONTAS=['Pegue e monte Safári pra Juliana, dia 14 de março, com arco de 3 metros','Mini festa pra Carla, sábado, com painel e 2 cilindros','Decoração completa pra Patrícia, dia 20, com arco de 5 metros'];
+const EX='Pegue e monte Safári pra Juliana, dia 14 de março, com arco de balões de 3 metros';
+const OBJ=[['💸','Será que vale o preço?','preco'],['💳','É assinatura escondida?','assinatura'],['📱','Não sou boa com tecnologia','tecnologia'],['🔗','A cliente vai estranhar o link?','link'],['📲','Funciona no meu celular?','celular'],['⏳','Não tenho tempo de aprender','tempo2'],['🤔','Será que serve pros meus kits?','kits'],['🧾','Já tenho o meu jeito de fazer','jeito']];
+const RESP=new Set();
+/* memória das respostas: vai para a página da oferta */
+const MEM={obj:[]};
+function lembra(ch,v){if(!ch)return;if(ch==='obj'){if(!MEM.obj.includes(v))MEM.obj.push(v)}else MEM[ch]=v;salvaMem()}
+function salvaMem(){try{localStorage.setItem('pf_mem',JSON.stringify(Object.assign({n:nome},MEM)))}catch(e){}}
+function memParam(){const j=JSON.stringify(Object.assign({n:nome},MEM));return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const CENAS={
+ abertura:{fala:'50_oi',texto:'Oi! Que bom que você parou aqui. Em uns três minutos, você vai descobrir se está cobrando certo nas suas festas, e ver um jeito novo de fazer orçamento só falando. Antes, me diz: qual é o seu nome?',tela:'home',depois:{tipo:'nome',prox:'como'}},
+ tempo:{fala:'31_tempo',falaSem:'31b_tempo',nome:'sauda',texto:'prazer. Essa conversa é rápida, mas eu queria entender um pouco do seu dia a dia primeiro. Há quanto tempo você trabalha com decoração de festa?',tela:'home',depois:{tipo:'pergunta',chave:'exp',titulo:'Há quanto tempo você <em>decora festas</em>?',ops:[['🌱','Comecei há menos de 1 ano','exp1'],['🎈','De 1 a 3 anos','exp2'],['🏆','Mais de 3 anos','exp3']]}},
+ exp1:{fala:'32_novata',texto:'Que bom te encontrar no começo. Essa é a fase em que mais se erra no preço. Não por falta de capricho, mas porque ninguém ensina a colocar na conta tudo o que uma festa gasta.',tela:'home',itens:[['🎈','Capricho você já tem',.35],['🧾','Falta a conta completa',.62]],depois:{tipo:'seguir',prox:'como'}},
+ exp2:{fala:'33_media',texto:'Então você já tem cliente, já tem os seus kits e já sabe montar. Nessa fase, o que costuma pesar é outra coisa: trabalhar muito e sentir que sobra pouco no fim do mês.',tela:'home',itens:[['📈','Muito trabalho',.55],['💸','Pouca sobra no fim do mês',.72]],depois:{tipo:'seguir',prox:'como'}},
+ exp3:{fala:'34_veterana',texto:'Então você já viu de tudo e monta de olho fechado. Depois de tanto tempo, o que cansa não é a festa. É tudo o que vem antes dela.',tela:'home',itens:[['✅','A festa você domina',.4],['😮‍💨','O que cansa é o antes',.72]],depois:{tipo:'seguir',prox:'como'}},
+ como:{fala:'35_como',falaSem:'35_como',nome:'sauda',texto:'Me conta: quando chega um pedido de orçamento no WhatsApp, como você faz hoje?',tela:'home',depois:{tipo:'pergunta',chave:'como',titulo:'Como você faz o orçamento <em>hoje</em>?',ops:[['🧮','Faço a conta de cabeça','cabeca'],['💬','Mando o valor direto no zap','zap'],['📄','Uso planilha ou PDF','planilha']]}},
+ cabeca:{fala:'36_cabeca',texto:'Fazer de cabeça é rápido, e quem faz há um tempo acerta muita coisa. O problema é o que não aparece: o gás do balão, a gasolina da volta, a fita, a peça que desgasta um pouco a cada festa. Sozinho, cada um parece pouco. Junto, é o seu lucro indo embora.',tela:'home',itens:[['🎈','O gás do balão',.38],['⛽','A gasolina da volta',.46],['🎀','A fita',.53],['🪑','O desgaste das peças',.6]],depois:{tipo:'seguir',prox:'pratica'}},
+ zap:{fala:'37_zap',texto:'Mandar o valor direto é o que quase todo mundo faz. Só que, quando a cliente recebe só um número, a única coisa que ela consegue fazer é comparar com o número da outra decoradora. E aí ganha quem cobra menos, não quem faz melhor.',tela:'home',itens:[['💬','Só um número',.3],['⚖️','Ela compara com a outra',.55],['📉','Ganha quem cobra menos',.8]],depois:{tipo:'seguir',prox:'pratica'}},
+ planilha:{fala:'38_planilha',texto:'Planilha é organizada, mas dá trabalho. Precisa abrir no computador, atualizar o preço do material e montar o PDF. E pedido de orçamento chega a qualquer hora, inclusive quando você está no meio de uma montagem.',tela:'home',itens:[['💻','Abrir no computador',.25],['✏️','Atualizar o preço',.42],['📄','Montar o PDF',.58]],depois:{tipo:'seguir',prox:'pratica'}},
+ depois:{fala:'39_depois',texto:'E depois que você manda o preço, o que acontece mais?',tela:'home',depois:{tipo:'pergunta',chave:'depois',titulo:'Depois que você manda o preço, <em>o que acontece</em>?',ops:[['🤝','Ela fecha na hora','fecha'],['👻','Ela visualiza e some','some'],['🙏','Ela pede desconto','desconto']]}},
+ fecha:{fala:'40_fecha',texto:'Que bom, então o seu trabalho já vende. Aí a pergunta que fica é outra: será que o preço que ela aceitou tão rápido não estava baixo demais?',tela:'home',itens:[['🤝','Fechou rápido',.25],['🤔','Será que estava barato?',.6]],depois:{tipo:'seguir',prox:'sobrou'}},
+ some:{fala:'41_some',texto:'Isso dói, né? Você para o que está fazendo, calcula, responde, e ela some. Muitas vezes ela só está pensando, ou mostrando para o marido. O ruim é ficar no escuro, sem saber se ela abriu, se gostou, ou se é hora de chamar de novo.',tela:'home',itens:[['👀','Visualizou',.3],['👻','Sumiu',.45],['❓','Abriu? Gostou? Chamo de novo?',.75]],depois:{tipo:'seguir',prox:'sobrou'}},
+ desconto:{fala:'42_desconto',texto:'Pedido de desconto é o mais comum. E é difícil dizer não quando você não sabe exatamente quanto sobra. Às vezes você dá cinquenta reais de desconto e, sem perceber, está pagando para trabalhar.',tela:'home',itens:[['🙏','Faz um desconto?',.22],['➖','R$ 50 a menos',.62],['⚠️','Pagando para trabalhar',.82]],depois:{tipo:'seguir',prox:'sobrou'}},
+ sobrou:{fala:'43_sobrou',texto:'Agora uma pergunta sincera. Já aconteceu de terminar uma festa, fazer as contas e perceber que quase não sobrou nada?',tela:'home',depois:{tipo:'pergunta',chave:'sobrou',titulo:'Já terminou uma festa e viu que <em>quase não sobrou</em>?',ops:[['😔','Já, mais de uma vez','sim'],['🤷‍♀️','Acho que sim, nunca fiz a conta','nuncafiz'],['😊','Não, sempre sobra bem','sobra']]}},
+ sim:{fala:'44_sim',texto:'Você não está sozinha. Isso não é falta de capacidade, é falta de uma conta que pegue tudo. E foi exatamente por isso que o Preço de Festa foi criado.',tela:'home',depois:{tipo:'seguir',prox:'festas'}},
+ nuncafiz:{fala:'45_nuncafiz',texto:'Isso é muito mais comum do que parece. Não é descuido, é falta de tempo: quem decora vive correndo. Foi pensando em quem não tem tempo de fazer essa conta que o Preço de Festa foi criado.',tela:'home',depois:{tipo:'seguir',prox:'festas'}},
+ sobra:{fala:'46_sobra',texto:'Ótimo, isso mostra que você já cobra com cuidado. Então o Preço de Festa vai te ajudar em outra coisa: ganhar tempo e fechar mais, sem perder a margem que você já conquistou.',tela:'home',depois:{tipo:'seguir',prox:'festas'}},
+ festas:{fala:'18_festas',texto:'E quantas festas você faz por mês, mais ou menos?',tela:'home',depois:{tipo:'pergunta',chave:'festas',titulo:'Quantas festas você faz <em>por mês</em>?',ops:[['📅','Até 4 festas','calc_poucas'],['🎈','De 5 a 10 festas','calc_media'],['🎉','Mais de 10 festas','calc_muitas']]}},
+ poucas:{fala:'19_poucas',texto:'Então cada festa conta muito. Se escapar quarenta reais de frete ou de material em cada uma, são cento e sessenta reais por mês saindo do seu bolso sem você ver.',tela:'home',itens:[['📅','4 festas × R$ 40',.3],['💸','R$ 160 por mês',.68]],depois:{tipo:'calc',prox:'aviso'}},
+ media:{fala:'20_media',texto:'Nesse ritmo, se escapar quarenta reais de frete ou de material em cada festa, são uns trezentos reais por mês saindo do seu bolso sem você perceber.',tela:'home',itens:[['📅','Umas 7 festas × R$ 40',.3],['💸','Uns R$ 300 por mês',.65]],depois:{tipo:'calc',prox:'aviso'}},
+ muitas:{fala:'21_muitas',texto:'Com esse movimento, um erro pequeno vira dinheiro grande. Quarenta reais esquecidos em cada festa passam de quatrocentos reais por mês. E montar orçamento um por um toma o seu tempo todo.',tela:'home',itens:[['📅','10 festas ou mais × R$ 40',.35],['💸','Mais de R$ 400 por mês',.6]],depois:{tipo:'calc',prox:'aviso'}},
+ pratica:{fala:'47_pratica',texto:'Deixa eu te mostrar na prática. É mais fácil ver do que explicar.',tela:'vozA',depois:{tipo:'seguir',prox:'teste'}},
+ teste:{fala:'06_teste',texto:'Agora testa você mesma. Toca no microfone e fala um orçamento, do jeito que você manda um áudio. Pode ser assim: pegue e monte Safári pra Juliana, dia quatorze de março, com arco de três metros.',tela:'vozA',depois:{tipo:'voz',prox:'viu'}},
+ viu:{fala:'07_viu',texto:'Viu? Ele entendeu o kit, a data e o tema, calculou os balões e já mostrou o preço com o frete, a montagem e a sua hora na conta.',tela:'vozB',manter:true,depois:{tipo:'mandar',prox:'clientesim'}},
+ aviso:{fala:'48_aviso',texto:'E tem mais uma coisa. Se em algum momento você colocar um preço abaixo do custo, ele avisa antes de você mandar. É como ter alguém conferindo a conta junto com você.',tela:'home',itens:[['⚠️','Preço abaixo do custo?',.3],['🔔','Ele avisa antes de você mandar',.5],['🤝','Alguém conferindo a conta junto',.78]],depois:{tipo:'seguir',prox:'pergunta2'}},
+ cliente:{fala:'22_cliente',texto:'E olha o que a sua cliente recebe: o orçamento bonito, com a sua logo, três pacotes para ela escolher e o Pix para fechar. Quando ela abre, você recebe o aviso. Quando ela aprova, também.',tela:'home',itens:[['🖼️','Sua logo',.22],['🎁','3 pacotes',.36],['💠','Pix para fechar',.5],['🔔','Aviso quando aprova',.72]],depois:{tipo:'seguir',prox:'aviso'}},
+ pergunta2:{fala:'08_pergunta2',nome:true,texto:'o que ainda te deixa com o pé atrás?',tela:'home',depois:{tipo:'pergunta',chave:'obj',titulo:'O que ainda te deixa com o <em>pé atrás</em>?',ops:OBJ,max:5}},
+ preco:{fala:'09_preco',texto:'É um pagamento só, sem mensalidade. Se você cobrar o preço certo em uma festa, com o frete e a montagem na conta, ele já se pagou. E se não servir, você tem sete dias para pedir o dinheiro de volta.',tela:'home',itens:[['💳','R$ 29,90, uma vez só',.12],['🎈','Se paga em uma festa',.4],['🛡️','7 dias de garantia',.75]],depois:{tipo:'seguir',prox:'recap'}},
+ tecnologia:{fala:'10_tecnologia',texto:'Se você sabe mandar um áudio no WhatsApp, você sabe usar. Ele abre no celular, sem baixar nada, já vem com kits de exemplo e te mostra o primeiro orçamento passo a passo.',tela:'home',foco:[['home','falar',.15,.7]],depois:{tipo:'seguir',prox:'recap'}},
+ tempo2:{fala:'11_tempo',texto:'Você não precisa aprender nada antes. Coloca o nome da sua decoração e a chave Pix, e já faz o primeiro orçamento falando. Leva uns dois minutos.',tela:'vozA',foco:[['vozA','mic',.45,.95]],depois:{tipo:'seguir',prox:'recap'}},
+ kits:{fala:'23_kits',texto:'Serve, porque os kits e os preços são seus. Ele já vem com exemplos, mas você troca pelos seus kits, pelas suas peças e pelo valor da sua hora. Pegue e monte, mini festa, decoração completa, mesa posta ou só balões, do jeito que você trabalha.',tela:'home',itens:[['🧺','Os seus kits',.3],['💰','Os seus preços',.45],['⏱️','O valor da sua hora',.58]],depois:{tipo:'seguir',prox:'recap'}},
+ jeito:{fala:'24_jeito',texto:'Você não precisa largar o seu jeito. Continua atendendo pelo WhatsApp, como sempre. A diferença é que, em vez de mandar um número solto, você manda um link com o orçamento pronto, e não esquece mais nenhum custo.',tela:'home',itens:[['💬','Continua no WhatsApp',.25],['🔗','Manda um link pronto',.55],['✅','Nenhum custo esquecido',.82]],depois:{tipo:'seguir',prox:'recap'}},
+ mais:{fala:'25_mais',nome:true,texto:'ficou mais alguma dúvida?',tela:'home',depois:{tipo:'pergunta',chave:'obj',titulo:'Ficou mais alguma <em>dúvida</em>?',ops:OBJ,resto:true,fim:['👍','Não, tudo certo','recap'],max:4}},
+ futuro:{fala:'26_futuro',texto:'Agora imagina a próxima cliente chamando no zap. Você fala o pedido, confere o preço com tudo na conta e manda o link em um minuto. Sem fazer conta de cabeça e sem medo de ter cobrado barato.',tela:'home',itens:[['🎤','Fala o pedido',.25],['✅','Confere o preço',.45],['📲','Manda o link',.62]],depois:{tipo:'seguir',prox:'final'}},
+ clientesim:{fala:'52_clientesim',texto:'Agora vamos inverter. Faz de conta que você é a cliente. Escolhe um dos pacotes e toca em aprovar, pra ver o que acontece do seu lado.',tela:'home',depois:{tipo:'aprovar',prox:'cliente2'}},
+ celular:{fala:'54b_celular',texto:'Funciona, sim. Funciona em todos os celulares, iPhone ou Android. E dá para usar em até três aparelhos.',tela:'home',itens:[['📲','Todos os celulares',.25],['✅','iPhone e Android',.45],['📱','Até 3 aparelhos',.75]],depois:{tipo:'seguir',prox:'recap'}},
+ link:{fala:'55_link',texto:'Não estranha, não. Ela recebe pelo seu WhatsApp um link, abre como uma página, sem baixar nada, e aprova com um toque. Para ela, é mais fácil do que ler um textão no zap.',tela:'home',itens:[['🔗','Ela recebe um link',.2],['✅','Abre sem baixar nada',.42],['🤝','Aprova com um toque',.62]],depois:{tipo:'seguir',prox:'recap'}},
+ assinatura:{fala:'56_assinatura',texto:'Não tem pegadinha. É um pagamento só, de vinte e nove e noventa. Não tem mensalidade, não renova sozinho e não aparece cobrança no mês que vem.',tela:'home',itens:[['💳','R$ 29,90, uma vez só',.3],['✅','Sem mensalidade',.55],['🛡️','Sem renovação automática',.72]],depois:{tipo:'seguir',prox:'recap'}},
+ recap:{fala:'53_recap',texto:'Deixa eu juntar tudo o que você me contou.',tela:'home',depois:{tipo:'recap',prox:'final'}},
+ cliente2:{fala:'57_cliente2',texto:'Viu? Do seu lado, o aviso chega na hora. E ela ainda pode pagar o sinal pelo Pix ali mesmo.',tela:'home',itens:[['🔔','Aviso na hora',.25],['💠','Sinal pelo Pix',.62]],depois:{tipo:'seguir',prox:'depois'}},
+ final:{fala:'49_final',nome:true,texto:'então é isso. Por vinte e nove e noventa, uma vez só, você para de fazer conta de cabeça e passa a mandar um orçamento que dá vontade de aprovar. E se não for para você, tem sete dias para pedir o dinheiro de volta. Toca no botão e faz o seu próximo orçamento hoje.',tela:'cli',itensFn:()=>itensFinal(),depois:{tipo:'cta'}},
+};
+/* ===== estado ===== */
+let RECTS={},AUD={},NOMES=[],nome='',nomeAudio='',cur=null,run=0,vozR=null;
+const audio=document.getElementById('aud'),audioN=document.getElementById('audn');
+const slug=s=>normT(s).replace(/[^a-z]/g,'');
+const qs=new URLSearchParams(location.search);
+function track(ev){try{window.clarity&&window.clarity('event','vsl_'+ev)}catch(e){}}
+if(CONF.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CONF.clarity)}
+Promise.all([fetch('img/rects.json').then(r=>r.json()).then(j=>RECTS=j).catch(()=>{}),
+ fetch('audio/falas.json').then(r=>r.json()).then(j=>AUD=j).catch(()=>{}),
+ fetch('audio/sauda.json').then(r=>r.json()).then(j=>NOMES=j).catch(()=>{})]);
+/* ===== tela do celular, quadro e destaque ===== */
+const SHOTH={cli:1241,clipix:1632};
+function tela(n){const img=document.getElementById('shot');if(img.dataset.n===n)return;img.dataset.n=n;img.src='img/'+n+'.jpg';img.style.transform='';$$('#scr .ring').forEach(e=>e.remove())}
+function rectOf(n,k){const R=RECTS[n];if(!R)return null;let r=R.rects[k];if(!r)return null;
+ if(Array.isArray(r)){const l=Math.min(...r.map(x=>x.l)),t=Math.min(...r.map(x=>x.t)),rr=Math.max(...r.map(x=>x.l+x.w)),b=Math.max(...r.map(x=>x.t+x.h));r={l,t,w:rr-l,h:b-t}}
+ const full=(SHOTH[n]||844)>844;return{l:r.l,t:full?r.t:r.t-R.scrollY,w:r.w,h:r.h}}
+let scroll=0;
+/* destaque: troca a tela do celular para a do destaque, recorta o trecho e traz para o centro (sem quadro solto no celular) */
+function foco(n,k){const r=rectOf(n,k);if(!r)return;tela(n);const shot=document.getElementById('shot');
+ const scr=document.getElementById('scr'),W=scr.clientWidth,Kp=W/390;
+ if((SHOTH[n]||844)>844){scroll=Math.max(0,r.t-140);shot.style.transform=`translateY(${-scroll*Kp}px)`}else{scroll=0;shot.style.transform=''}
+ const st=document.getElementById('vsl').getBoundingClientRect(),sb=scr.getBoundingClientRect();
+ const pad=8,cw=r.w+pad*2,ch=r.h+pad*2,Z=Math.min(st.width*.88/cw,st.height*.34/ch,4),w=cw*Z,h=ch*Z,cx=st.width/2,cy=st.height*.36;
+ $$('#pops .pop').forEach(e=>e.remove());
+ const p=document.createElement('div');p.className='pop';const ih=SHOTH[n]||844;
+ p.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;background-image:url(img/${n}.jpg);background-size:${390*Z}px ${ih*Z}px;background-position:${-(r.l-pad)*Z}px ${-(r.t-pad)*Z}px;opacity:0`;
+ const sx=sb.left-st.left+(r.l+r.w/2)*Kp,sy=sb.top-st.top+(r.t-scroll+r.h/2)*Kp,ss=(r.w*Kp)/(r.w*Z);
+ p.style.transform=`translate(${sx-cx}px,${sy-cy}px) scale(${ss})`;document.getElementById('pops').appendChild(p);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.opacity=1;p.style.transform='none';document.getElementById('dim').classList.add('on')}));
+ return()=>{p.style.opacity=0;p.style.transform=`translate(${sx-cx}px,${sy-cy}px) scale(${ss})`;document.getElementById('dim').classList.remove('on');setTimeout(()=>p.remove(),550)}}
+function limpaFoco(){document.getElementById('pops').innerHTML='';document.getElementById('dim').classList.remove('on')}
+/* ===== legenda palavra por palavra ===== */
+function pal(texto){return texto.split(/\s+/).filter(Boolean)}
+function estimar(texto){let t=0;return pal(texto).map(w=>{const s=Math.max(1,(normT(w).match(/[aeiouy]+/g)||[]).length);const d=s*.2+(/[,:;]$/.test(w)?.25:/[.?!]$/.test(w)?.45:0);const o=[w,t,t+s*.2];t+=d;return o})}
+function legenda(words,prefixo){const c=document.getElementById('cap');const blocked=()=>!!document.querySelector('#cards .card');const chunks=[];let cur=[];
+ words.forEach((w,i)=>{cur.push(i);const end=/[.?!]$/.test(w[0]),mid=/[,:;]$/.test(w[0]);if(end||(mid&&cur.length>=3)||cur.length>=6){chunks.push(cur);cur=[]}});if(cur.length){if(cur.length<=2&&chunks.length&&chunks[chunks.length-1].length<=5)chunks[chunks.length-1]=chunks[chunks.length-1].concat(cur);else chunks.push(cur)}
+ for(let k=chunks.length-1;k>0;k--)if(chunks[k].length===1&&chunks[k-1].length<=5&&!/[.?!]$/.test(words[chunks[k-1][chunks[k-1].length-1]][0])){chunks[k-1]=chunks[k-1].concat(chunks[k]);chunks.splice(k,1)}
+ let last=-1;return t=>{let wi=0;for(let i=0;i<words.length;i++)if(t>=words[i][1])wi=i;
+  if(blocked()){c.innerHTML='';return}const k=chunks.findIndex(ch=>ch.includes(wi));if(k!==last){last=k;c.innerHTML=(k===0&&prefixo?`<span class="nm">${esc(prefixo)},</span> `:'')+chunks[k].map(j=>`<span data-j="${j}">${esc(words[j][0].replace(/[:;]$/,''))}</span>`).join(' ')}
+  $$('#cap span[data-j]').forEach(s=>s.classList.toggle('on',+s.dataset.j===wi&&t>=words[wi][1]))}}
+/* ===== tocar uma cena ===== */
+function falar(c){return new Promise(res=>{const my=++run;const sau=c.nome==='sauda'&&nomeAudio;const real=AUD[sau?c.falaSem:c.fala];const words=real&&real.words?real.words:estimar(c.texto);const tick=legenda(words,(c.nome&&!sau)?nome:'');
+ const dur=real?real.dur:words[words.length-1][2]+.3;
+ const start=()=>{let t0=performance.now();const viaAudio=!!real;if(viaAudio){audio.src=real.src;audio.currentTime=0;audio.play().catch(()=>{});}
+  else{window._fala=true}
+  const loop=()=>{if(my!==run)return;const t=viaAudio?audio.currentTime:(performance.now()-t0)/1000*(qs.has('rapido')?8:1);tick(t);
+   if(c._itens)c._itens.forEach(f=>{if(!f.on&&t>=f[2]*dur){f.on=true;item(f)}});if(c._foco)c._foco.forEach(f=>{if(!f.on&&t>=f.a*dur){f.on=true;f.off=foco(f.n,f.k)}if(f.on&&!f.done&&t>=f.b*dur){f.done=true;f.off&&f.off()}});
+   if((viaAudio&&audio.ended)||(!viaAudio&&t>dur)){window._fala=false;res();return}requestAnimationFrame(loop)};loop()};
+ c._itens=(c.itensFn?c.itensFn():(c.itens||[])).map(x=>x.slice());document.getElementById('itens').innerHTML='';c._foco=(c.foco||[]).map(([n,k,a,b])=>({n,k,a,b}));
+ if(sau){audioN.src=nomeAudio;audioN.onended=()=>setTimeout(start,120);audioN.play().catch(()=>start());document.getElementById('cap').innerHTML=`<span class="nm">${esc(nome)},</span> prazer!`}else start()})}
+async function cena(id){cur=id;const c=CENAS[id];track(id);limpaFoco();document.getElementById('cards').innerHTML='';
+ if(!c.manter)tela(c.tela);await falar(c);depois(c)}
+function card(h){document.getElementById('cap').innerHTML='';const d=document.getElementById('cards');d.innerHTML=`<div class="card">${h}</div>`;return d.firstChild}
+function depois(c){const my=run;setTimeout(()=>{if(my===run)depois0(c)},650)}
+function depois0(c){const d=c.depois;limpaFoco();
+ if(d.tipo==='seguir')return cena(d.prox);
+ if(d.tipo==='nome'){const el=card(`<h3>Qual é o seu <em>nome</em>?</h3><input class="in" id="nm" autocomplete="given-name" placeholder="Seu primeiro nome" maxlength="30"><button class="bt" id="ok">Continuar ${ICO.go}</button>`);
+  const go=()=>{const v=document.getElementById('nm').value.trim().split(/\s+/)[0]||'';if(!v){document.getElementById('nm').focus();return}nome=capW(v.toLowerCase());const s=slug(nome);nomeAudio=NOMES.includes(s)?`audio/sauda/${s}.mp3`:'';track(nomeAudio?'nome_com_voz':'nome_sem_voz');salvaMem();passo();cena(d.prox)};
+  el.querySelector('#ok').onclick=go;el.querySelector('#nm').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>el.querySelector('#nm').focus(),300);return}
+ if(d.tipo==='pergunta'){let ops=d.ops;if(d.resto){ops=ops.filter(o=>!RESP.has(o[2]));if(!ops.length)return cena(d.fim[2]);if(d.max)ops=ops.slice(0,d.max);ops=ops.concat([d.fim])}else if(d.max)ops=ops.slice(0,d.max);passo();
+  const el=card(`<h3>${d.titulo}</h3>${ops.map((o,i)=>`<button class="bt op" data-i="${i}">${emo(o[0])}<span>${o[1]}</span></button>`).join('')}`);
+  el.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.i];RESP.add(o[2]);if(o[2]!==(d.fim&&d.fim[2]))lembra(d.chave,o[2]);track('resp_'+o[2]);bolha(o[1]);document.getElementById('cards').innerHTML='';setTimeout(()=>cena(o[2]),500)});return}
+ if(d.tipo==='voz'){passo();return vozCard(d)}
+ if(d.tipo==='calc'){passo();return calcCard(d)}
+ if(d.tipo==='aprovar'){passo();return aprovarCard(d)}
+ if(d.tipo==='recap')return recapCena(d);
+ if(d.tipo==='mandar')return mandarCard(d);
+ if(d.tipo==='cta'){const u=new URL(CONF.oferta,location.href);for(const[k,v]of qs)if(/^utm_|^src$|^fbclid$/.test(k))u.searchParams.set(k,v);if(nome)u.searchParams.set('n',nome);u.searchParams.set('m',memParam());salvaMem();barra(1);
+  const perde=MEM.perde?`<div class="ctal">${emo('💸')}<span>Hoje escapam uns <b>${brl0(MEM.perde)}</b> por mês</span></div>`:'';
+  card(`<h3>${nome?esc(nome)+', seu':'Seu'} próximo orçamento sai em <em>um minuto</em></h3>${perde}<div class="ctal">${emo('💳')}<span><b>R$ 29,90</b>, uma vez só. Sem mensalidade</span></div><div class="ctal">${emo('🛡️')}<span>7 dias para pedir o dinheiro de volta</span></div><a class="bt gold" id="cta" href="${u}">${ICO.bal} Quero o Preço de Festa</a><button class="bt gh" id="rep">Ver de novo</button>`);
+  document.getElementById('cta').onclick=()=>track('cta');document.getElementById('rep').onclick=()=>{track('rever');RESP.clear();MEM.obj=[];DONE=0;cena('abertura')}}}
+/* ===== teste de voz (usa o mesmo motor do app) ===== */
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+function vozCard(d){let rec=null,on=false,txt='';
+ const el=card(`<h3>Fale um <em>orçamento</em></h3><button class="mic" id="mic" aria-label="Falar">${ICO.mic}</button><div class="hint" id="vh"><b>Toque no microfone acima</b> e fale como se mandasse um áudio.</div><div class="ou"><span>não quer falar agora?</span></div><div class="hint" style="margin-top:1cqw"><b>Escolha um exemplo</b> e veja como fica:</div><div class="prontas">${PRONTAS.map((f,i)=>`<button class="pr" data-i="${i}">${emo('🎤')}<span>${f}</span></button>`).join('')}</div><textarea class="in" id="vt" placeholder="Ou digite aqui"></textarea><div id="vr"></div><button class="bt" id="vgo">Montar o orçamento ${ICO.go}</button><button class="bt gh" id="vskip">Pular e ver o exemplo</button>`);
+ const T=el.querySelector('#vt'),mic=el.querySelector('#mic');
+ const stop=()=>{try{rec&&rec.stop()}catch(e){}on=false;mic.classList.remove('on')};
+ mic.onclick=()=>{if(!SRec){T.focus();return}if(on){stop();return}try{rec=new SRec();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;const base=T.value?T.value.trim()+' ':'';
+  rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';T.value=(base+s).replace(/\s+/g,' ')};rec.onend=()=>{on=false;mic.classList.remove('on')};rec.onerror=()=>{on=false;mic.classList.remove('on');el.querySelector('#vh').textContent='Não consegui ouvir. Toque na caixa e use o microfone do teclado.'};
+  rec.start();on=true;mic.classList.add('on');track('voz_mic')}catch(e){T.focus()}};
+ const montar=(texto,ex)=>{stop();const R=parseVoz(texto);if(!R.itens.length&&!ex){el.querySelector('#vh').textContent='Não achei um kit nessa frase. Tente falar "pegue e monte" ou "arco de balões".';return}
+  const o=newOrc(R.tipo);setTipo(o,R.tipo);o.itens=R.itens.length?R.itens:[{id:uid(),t:'kit',ref:S.kits[0].id,q:1}];if(R.data)o.data=R.data;if(R.bairro){o.bairro=R.bairro.n;o.freteFixo=num(R.bairro.v)}const k=calc(o);
+  track(ex?'voz_exemplo':'voz_dela');MEM.voz={sug:Math.round(k.sug),bolso:Math.round(k.bolso),cli:(R.chips.find(c=>c[0]==='Cliente')||[])[1]||'Juliana',tipo:(R.chips.find(c=>c[0]==='Tipo')||[])[1]||''};salvaMem();
+  card(`<h3>Entendi <em>assim</em></h3><div class="chips">${R.chips.map((c,i)=>`<span style="animation-delay:${i*.12}s"><small>${esc(c[0])}</small>${esc(c[1])}</span>`).join('')}</div><div class="res"><div><small>Preço sugerido</small><b>${brl(k.sug)}</b></div><div class="r"><small>Fica no seu bolso</small><b>${brl0(k.bolso)}</b></div></div>`);
+  cena(d.prox)};
+ el.querySelectorAll('.pr').forEach(b=>b.onclick=()=>{T.value=PRONTAS[+b.dataset.i];track('voz_pronta');montar(T.value,false)});
+ el.querySelector('#vgo').onclick=()=>montar(T.value.trim()||EX,!T.value.trim());
+ el.querySelector('#vskip').onclick=()=>{T.value=EX;montar(EX,true)}}
+/* cena "viu": mantém o cartão do resultado na tela enquanto a voz fala */
+const _cena=cena;cena=async function(id){if(id.startsWith('calc_')){MEM.festas=id.slice(5);salvaMem();cur=id;document.getElementById('cards').innerHTML='';modo(false);pose('conta');passo();return calcCard({prox:'aviso'})}if(id==='viu'){cur=id;const c=CENAS[id];track(id);await falar(c);return depois(c)}return _cena(id)};
+
+
+/* ===== progresso, pausa e atalho ===== */
+let DONE=0;const TOTAL=9;
+function barra(f){const b=document.getElementById('prog');if(b)b.style.transform=`scaleX(${Math.max(.04,Math.min(1,f))})`}
+function passo(){DONE++;barra(DONE/TOTAL)}
+/* ===== calculadora com os números dela ===== */
+function calcCard(d){const fest={poucas:4,media:7,muitas:12}[MEM.festas]||6;
+ const el=card(`<h3>Faz a conta com os <em>seus números</em></h3>
+ <label class="sl"><span>Festas por mês</span><b id="cf">${fest}</b></label><input type="range" id="rf" min="1" max="30" value="${fest}">
+ <label class="sl"><span>Quanto escapa por festa<br><small>frete, gás, fita, desgaste, sua hora</small></span><b id="ce">R$ 40</b></label><input type="range" id="re" min="10" max="200" step="5" value="40">
+ <div class="cres"><div><small>Saem do seu bolso por mês</small><b id="cm"></b></div><div class="r"><small>Por ano</small><b id="ca"></b></div></div>
+ <div class="hint" id="cx" style="margin-top:2.5cqw"></div>
+ <button class="bt gold big" id="cgo">Continuar ${ICO.go}</button>`);
+ const up=()=>{const f=+el.querySelector('#rf').value,e=+el.querySelector('#re').value,m=f*e;el.querySelector('#cf').textContent=f;el.querySelector('#ce').textContent='R$ '+e;el.querySelector('#cm').textContent=brl0(m);el.querySelector('#ca').textContent=brl0(m*12);
+  el.querySelector('#cx').innerHTML=e>=30?`Só o que escapa em <b>uma festa</b> já paga o app inteiro.`:`O app custa R$ 29,90, uma vez só.`;MEM.fest=f;MEM.escapa=e;MEM.perde=m};
+ el.querySelectorAll('input').forEach(i=>i.oninput=up);up();
+ el.querySelector('#cgo').onclick=()=>{salvaMem();track('calc_'+MEM.perde);bolha('Escapam '+brl0(MEM.perde)+' por mês');document.getElementById('cards').innerHTML='';setTimeout(()=>cena(d.prox),500)}}
+/* ===== orçamento pronto: mandar para a cliente ===== */
+function mandarCard(d){const v=MEM.voz||{sug:300,bolso:160,cli:'Juliana'};const cli=v.cli||'Juliana';
+ const el=card(`<h3>Orçamento da <em>${esc(cli)}</em> pronto</h3><div class="res"><div><small>Preço sugerido</small><b>${brl0(v.sug)}</b></div><div class="r"><small>Fica no seu bolso</small><b>${brl0(v.bolso)}</b></div></div><button class="bt gold big" id="mgo">${emo('💬')} Mandar para a ${esc(cli)}</button>`);
+ el.querySelector('#mgo').onclick=()=>{track('mandou');bolha('Orçamento enviado para '+cli);document.getElementById('cards').innerHTML='';setTimeout(()=>cena(d.prox),600)}}
+/* ===== ela no lugar da cliente ===== */
+function aprovarCard(d){const v=MEM.voz||{sug:300,cli:'Juliana'};const base=Math.max(150,Math.round((v.sug||300)/10)*10);const P=[['Essencial',Math.round(base*.8/10)*10],['Encanto',base],['Premium',Math.round(base*1.25/10)*10]];let sel=1;
+ const el=card(`<div class="cli"><div class="clih"><span class="lg">${emo('🎈')}</span><div><b>${esc(nome||'Sua')} Festas</b><small>Orçamento para ${esc(v.cli||'Juliana')}</small></div></div>
+ ${P.map((p,i)=>`<button class="pk${i===1?' on':''}" data-i="${i}"><span><b>${p[0]}</b>${i===1?'<em>Recomendado</em>':''}</span><i>${brl0(p[1])}</i></button>`).join('')}
+ <button class="ap" id="ap">Aprovar e reservar a data</button><div class="clif">Exemplo do que a SUA cliente recebe</div></div>`);
+ el.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;el.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('#ap').onclick=()=>{track('aprovou_'+P[sel][0]);MEM.aprovou=P[sel][0];salvaMem();document.getElementById('cards').innerHTML='';
+  const n=document.createElement('div');n.className='push';n.innerHTML=`${emo('🎉')}<div><b>${esc(v.cli||'Juliana')} aprovou o orçamento!</b><small>Pacote ${P[sel][0]} · confirme o sinal e feche a data</small></div>`;document.getElementById('vsl').appendChild(n);
+  pose('festa');setTimeout(()=>n.classList.add('sai'),2600);setTimeout(()=>{n.remove();cena(d.prox)},3100)}}
+/* ===== resumo do que ela contou ===== */
+const FRASE={
+ exp:{exp1:['🌱','Você começou há pouco tempo'],exp2:['🎈','Você decora há 1 a 3 anos'],exp3:['🏆','Você decora há mais de 3 anos']},
+ como:{cabeca:['🧮','Faz a conta de cabeça'],zap:['💬','Manda o valor direto no zap'],planilha:['📄','Usa planilha ou PDF']},
+ depois:{fecha:['🤝','A cliente fecha rápido, talvez barato demais'],some:['👻','A cliente visualiza e some'],desconto:['🙏','A cliente pede desconto']},
+ sobrou:{sim:['😔','Já terminou festa sem sobrar nada'],nuncafiz:['🤷‍♀️','Nunca fez a conta do que sobra'],sobra:['😊','Já cobra com cuidado']}};
+const RESOLVE={cabeca:'O app soma tudo sozinho, nada fica de fora',zap:'Ela recebe 3 pacotes e escolhe, em vez de comparar um número',planilha:'Tudo pelo celular, sem computador nem PDF',
+ some:'Você fica sabendo quando ela abriu e aprovou',desconto:'Você vê na hora se o desconto ainda deixa lucro',fecha:'O preço sai certo, com frete e montagem',
+ sim:'Ele avisa antes de você mandar um preço com prejuízo',nuncafiz:'Ele mostra quanto fica no seu bolso em cada festa',sobra:'Você ganha tempo e mantém a margem'};
+function recapItens(){const L=[];['exp','como','depois','sobrou'].forEach(k=>{const f=FRASE[k][MEM[k]];if(f)L.push(f)});if(MEM.perde)L.push(['💸',`Escapam uns ${brl0(MEM.perde)} por mês`]);return L.slice(0,5)}
+function recapCena(d){track('montando');barra(1);salvaMem();const v=document.getElementById('vsl');document.getElementById('itens').innerHTML='';document.getElementById('cards').innerHTML='';document.getElementById('cap').innerHTML='';
+ const P={como:{cabeca:'colocando na conta o que hoje fica de fora',zap:'preparando o orçamento com 3 pacotes',planilha:'deixando tudo no celular, sem computador'},depois:{some:'ligando o aviso de quando ela abrir e aprovar',desconto:'mostrando quanto sobra antes do desconto',fecha:'conferindo se o preço não está baixo demais'},sobrou:{sim:'ativando o aviso de prejuízo',nuncafiz:'mostrando quanto fica no seu bolso',sobra:'guardando a sua margem'}};
+ const passos=['Lendo o que você me contou'];['como','depois','sobrou'].forEach(k=>{const t=P[k][MEM[k]];if(t)passos.push(t[0].toUpperCase()+t.slice(1))});passos.push('Separando a sua oferta');
+ const L=document.createElement('div');L.id='load';L.innerHTML=`<div class="ldm">${Mascote.svg('festa',{anim:true})}</div><h3>${nome?esc(nome)+', estou montando':'Montando'} o <em>seu app</em></h3><div class="ldb"><i id="ldf"></i></div><div class="ldp"><b id="ldn">0%</b><span id="ldt">${passos[0]}</span></div>`;v.appendChild(L);
+ const T0=performance.now(),DUR=6500;const f=L.querySelector('#ldf'),n=L.querySelector('#ldn'),t=L.querySelector('#ldt');let last=-1;
+ (function tick(){const p=Math.min(1,(performance.now()-T0)/DUR),e=1-Math.pow(1-p,1.6);f.style.transform=`scaleX(${e})`;n.textContent=Math.round(e*100)+'%';const k=Math.min(passos.length-1,Math.floor(p*passos.length));if(k!==last){last=k;t.textContent=passos[k]+'…';t.classList.remove('in');void t.offsetWidth;t.classList.add('in')}
+  if(p<1)requestAnimationFrame(tick);else{n.textContent='100%';t.textContent='Pronto!';setTimeout(()=>{track('foi_oferta');location.href=linkOferta()},700)}})()}
+function itensFinal(){const L=[];const r=[MEM.como,MEM.depois,MEM.sobrou].map(k=>RESOLVE[k]).filter(Boolean);
+ if(r[0])L.push(['✅',r[0],.12]);L.push(['💳','R$ 29,90, uma vez só',.36]);
+ if(MEM.escapa&&MEM.escapa>=30)L.push(['⛽','O que escapa em uma festa já paga o app',.55]);else L.push(['🛡️','7 dias de garantia',.6]);return L}
+/* ===== mascote: pose por cena, quadro de prova e boca no ritmo da voz ===== */
+const POSE={cliente2:'festa',abertura:'oi',tempo:'pensa',exp1:'oi',exp2:'oi',exp3:'oi',como:'pensa',cabeca:'conta',zap:'conta',planilha:'oi',depois:'pensa',fecha:'oi',some:'pensa',desconto:'conta',sobrou:'pensa',sim:'oi',nuncafiz:'oi',sobra:'festa',festas:'pensa',poucas:'conta',media:'conta',muitas:'conta',pratica:'mostra',teste:'mic',viu:'festa',aviso:'oi',cliente:'festa',pergunta2:'pensa',preco:'festa',tecnologia:'mostra',tempo2:'mostra',kits:'oi',jeito:'oi',mais:'pensa',futuro:'festa',final:'joia'};
+const PROVA={pratica:1,teste:1,tecnologia:1,tempo2:1};
+const VSL=document.getElementById('vsl'),MASC=document.getElementById('masc');let poseAt='',bocaBase='sorri',bocaEl=null,bocaUlt='';
+function pose(k){if(k===poseAt)return;poseAt=k;MASC.innerHTML=Mascote.svg(k,{anim:true});bocaBase=Mascote.POSES[k].boca;bocaEl=MASC.querySelector('.boca');bocaUlt='';MASC.classList.remove('troca');void MASC.offsetWidth;MASC.classList.add('troca')}
+function modo(prova){VSL.classList.toggle('prova',!!prova)}
+pose('oi');
+let actx=null,anl=null,buf=null;
+function ligaAudio(){try{actx=new (window.AudioContext||window.webkitAudioContext)();anl=actx.createAnalyser();anl.fftSize=512;buf=new Uint8Array(anl.fftSize);
+ [audio,audioN].forEach(el=>{const sN=actx.createMediaElementSource(el);sN.connect(anl)});anl.connect(actx.destination);actx.resume()}catch(e){anl=null}}
+function nivel(){const tocando=(!audio.paused&&!audio.ended)||(!audioN.paused&&!audioN.ended);if(!tocando)return window._fala?.08+.07*Math.sin(performance.now()/65):0;
+ if(!anl)return .25+.25*Math.sin(performance.now()/70);anl.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/buf.length)}
+(function bocaLoop(){const l=nivel();if(bocaEl){let h;if(l>.035){const ry=Math.min(11,3+l*55),rx=Math.min(13,7+l*30);h=`<ellipse cx="120" cy="157" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#2a0a17"/>`+(ry>6?`<ellipse cx="120" cy="${(157+ry*.45).toFixed(1)}" rx="${(rx*.55).toFixed(1)}" ry="${(ry*.35).toFixed(1)}" fill="#ff7aa0"/>`:'')}else h=Mascote.boca(bocaBase);
+ if(h!==bocaUlt){bocaEl.innerHTML=h;bocaUlt=h}}requestAnimationFrame(bocaLoop)})();
+const _cena2=cena;cena=async function(id){pose(POSE[id]||'oi');modo(PROVA[id]);return _cena2(id)};
+const _card=card;card=function(h){modo(false);document.getElementById('itens').innerHTML='';const el=_card(h);
+ if(cur==='final')pose('festa');else if(cur==='teste')pose('mic');else if(cur==='viu'){}else if(/pergunta|tempo$|como|depois|sobrou|festas|mais/.test(cur))pose('pensa');else pose('oi');return el};
+const emoSrc=e=>'emoji/'+[...e.replace(/\uFE0F/g,'')].map(c=>c.codePointAt(0).toString(16)).join('-')+'.png';
+setTimeout(()=>{const all=new Set();Object.values(CENAS).forEach(c=>(c.itens||[]).forEach(f=>all.add(f[0])));OBJ.forEach(o=>all.add(o[0]));Object.values(CENAS).forEach(c=>c.depois&&c.depois.ops&&Array.isArray(c.depois.ops)&&c.depois.ops.forEach(o=>all.add(o[0])));all.forEach(e=>{const i=new Image();i.src=emoSrc(e)})},0);
+function emo(e){return `<img class="emo" src="${emoSrc(e)}" alt="" onerror="this.replaceWith(document.createTextNode('${e}'))">`}
+function item(f){const d=document.createElement('div');d.className='it';{const n=new Date();d.dataset.h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}d.innerHTML=`${emo(f[0])}<span>${esc(f[1])}</span>`;document.getElementById('itens').appendChild(d)}
+function bolha(t){const b=document.createElement('div');b.className='bolha';b.textContent=t;document.getElementById('vsl').appendChild(b);setTimeout(()=>b.classList.add('sai'),1700);setTimeout(()=>b.remove(),2300)}
+
+/* atalho para a oferta depois de 60 s */
+function linkOferta(){const u=new URL(CONF.oferta,location.href);for(const[k,v]of qs)if(/^utm_|^src$|^fbclid$/.test(k))u.searchParams.set(k,v);if(nome)u.searchParams.set('n',nome);u.searchParams.set('m',memParam());return u.toString()}
+document.getElementById('pular').onclick=e=>{e.preventDefault();salvaMem();track('pulou_'+cur);location.href=linkOferta()};
+/* ===== começar ===== */
+document.getElementById('capa').onclick=()=>{document.getElementById('capa').classList.add('hide');track('play');ligaAudio();setTimeout(()=>document.getElementById('pular').classList.add('on'),60000);barra(.04);
+ try{audio.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';audio.play().catch(()=>{})}catch(e){}
+ try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}
+ cena('abertura')};
+</script>
+</body>
+</html>
