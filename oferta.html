@@ -188,6 +188,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .ft svg{width:22px;height:22px;color:var(--br)}
 .ft small{font-weight:400;color:var(--mut);font-size:13px}
 /* prova */
+.proof-track{position:relative;display:flex;gap:14px;max-width:780px;margin:0 auto;padding:6px 16px 14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.proof-track::-webkit-scrollbar{display:none}
+.proof-card{flex:0 0 240px;width:240px;scroll-snap-align:center;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+@media (max-width:360px){.proof-card{flex:0 0 220px;width:220px}}
+.proof-card img{display:block;width:100%;height:auto;object-fit:contain}
+.proof-dots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;margin-bottom:22px}
+.proof-dot{width:8px;height:8px;border-radius:999px;border:none;padding:0;background:rgba(20,17,13,.2);cursor:pointer;transition:width .22s ease,background-color .22s ease}
+.proof-dot.active{width:24px;background:var(--br)}
+.psub{color:var(--mut);font-size:14px;margin-top:6px}
+
 .prova .frames{display:flex;gap:14px;overflow-x:auto;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
 .frame{flex:0 0 190px;aspect-ratio:3/4;border-radius:24px;border:2px dashed color-mix(in srgb,var(--br) 30%,transparent);background:var(--card);display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:20px}
 .frame img{width:100%;height:100%;object-fit:cover;border-radius:22px}
@@ -450,6 +460,16 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
  <div class="kdf"><div class="kdp">Tudo no app Preço de Festa por <b>R$ 29,90</b></div><a class="ofbtn" href="#" data-plan><i class="brilho"></i>Quero o meu app <span>→</span></a><button type="button" class="kdv" id="kdv">← Ver os outros itens</button></div>
 </div></div>
 
+<section class="prova" id="prova" style="background:var(--bg2);padding-top:6px">
+ <div class="wrap"><div class="sh rv"><span class="kick">Quem já usa</span><h2>O que as decoradoras dizem</h2><p class="psub">Mensagens reais que recebemos no WhatsApp</p></div></div>
+ <div class="proof-track" id="proofTrack" aria-label="Mensagens de decoradoras no WhatsApp">
+  <div class="proof-card"><img src="imgp/provas/print-01.webp" alt="Conversa no WhatsApp com Luiza Ferreira sobre os preços e o cálculo do orçamento no app" width="720" height="1559" loading="lazy" decoding="async"></div>
+  <div class="proof-card"><img src="imgp/provas/print-02.webp" alt="Conversa no WhatsApp com Larissa Souza sobre o orçamento com três opções e a logo" width="720" height="1559" loading="lazy" decoding="async"></div>
+  <div class="proof-card"><img src="imgp/provas/print-03.webp" alt="Conversa no WhatsApp com Elizangela Santos sobre fazer o orçamento falando" width="720" height="1559" loading="lazy" decoding="async"></div>
+ </div>
+ <div class="proof-dots" id="proofDots" aria-label="Navegação das mensagens"><button type="button" class="proof-dot active" data-proof-dot="0" aria-label="Ver mensagem 1 de 3"></button><button type="button" class="proof-dot" data-proof-dot="1" aria-label="Ver mensagem 2 de 3"></button><button type="button" class="proof-dot" data-proof-dot="2" aria-label="Ver mensagem 3 de 3"></button></div>
+ <div class="wrap" style="text-align:center"><a class="ofbtn" href="#" data-plan><i class="brilho"></i>Quero o meu app <span>→</span></a><p class="psub" style="margin-top:10px">Pagamento único · acesso vitalício · garantia de 7 dias</p></div>
+</section>
 <section id="telas" class="night">
  <div class="wrap">
   <div class="sh rv"><span class="kick">Por dentro do app</span><h2>Tudo da decoradora num <em class="s">lugar só</em>.</h2><p>Arraste para o lado. São telas do app de verdade, com dados de exemplo.</p></div>
@@ -464,12 +484,6 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
 
 
 
-<section class="prova" id="prova">
- <div class="wrap">
-  <div class="sh rv"><span class="kick">Quem já usa</span><h2>O que as decoradoras dizem</h2></div>
-  <div class="frames" id="frames"></div>
- </div>
-</section>
 
 
 
@@ -591,7 +605,11 @@ ac.addEventListener('scroll',()=>{const i=acI();[...dots.children].forEach((d,k)
 const acGo=d=>{const w=ac.children[0].offsetWidth+16;ac.scrollTo({left:Math.max(0,acI()+d)*w,behavior:'smooth'})};
 $('#acp').addEventListener('click',()=>acGo(-1));$('#acn').addEventListener('click',()=>acGo(1));
 /* prova social */
-$('#frames').innerHTML=(PG.depoimentos.length?PG.depoimentos.map(s=>`<div class="frame"><img loading="lazy" src="${s}" alt="Print de decoradora usando o app"></div>`):[1,2,3].map(n=>`<div class="frame">Print real ${n}<br>de decoradora<br>(coloque aqui)</div>`)).join('');
+(function(){var t=document.getElementById('proofTrack');if(!t)return;var c=[].slice.call(t.querySelectorAll('.proof-card')),d=[].slice.call(document.querySelectorAll('[data-proof-dot]')),r=null;
+function act(x){d.forEach(function(e,i){e.classList.toggle('active',i===x)})}
+function sync(){var m=t.scrollLeft+t.clientWidth/2,b=0,bd=1e9;c.forEach(function(e,i){var k=Math.abs(e.offsetLeft+e.offsetWidth/2-m);if(k<bd){bd=k;b=i}});act(b)}
+t.addEventListener('scroll',function(){if(r)cancelAnimationFrame(r);r=requestAnimationFrame(sync)},{passive:true});window.addEventListener('resize',sync,{passive:true});
+d.forEach(function(e){e.addEventListener('click',function(){var i=+e.getAttribute('data-proof-dot')||0,k=c[i];if(!k)return;t.scrollTo({left:Math.max(0,k.offsetLeft-(t.clientWidth-k.offsetWidth)/2),behavior:'smooth'});act(i)})});sync()})();
 </script>
 
     <!-- Tela "Ambiente 100% seguro" antes do checkout -->
