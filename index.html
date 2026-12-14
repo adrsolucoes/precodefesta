@@ -184,6 +184,38 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
 .ldr small{font:500 3.4cqw Inter;color:rgba(255,255,255,.7)}.ldr b{font:800 7.4cqw/1.1 Sora;color:var(--gold)}.ldr span{font:600 3.6cqw/1.35 Inter;color:#fff}
 .ldtx{font:500 3.7cqw/1.45 Inter;color:rgba(255,255,255,.82);text-align:center}.ldtx b{color:#fff}
 #load.pronto{gap:3cqh}#load.pronto .ldm{width:34cqw}
+#vsl:has(#capa:not(.hide):not(.sai)) #masc{transform:translate(0,-11cqh) scale(.48)!important}
+#capa .cbub{top:6cqh!important}
+.cdemo{position:absolute;left:7cqw;right:7cqw;top:19cqh;background:rgba(255,255,255,.97);color:#22161B;border-radius:5cqw;padding:4cqw;box-shadow:0 3cqw 8cqw -2cqw rgba(0,0,0,.55);border:1px solid rgba(226,181,78,.6)}
+.cdh{display:flex;align-items:center;gap:2.5cqw}
+.cdmic{width:10cqw;height:10cqw;border-radius:50%;background:linear-gradient(180deg,#B7406A,#952249);color:#fff;display:grid;place-items:center;animation:cdp 7s infinite}
+.cdmic svg{width:5.4cqw;height:5.4cqw}
+.cdw{display:flex;gap:1cqw;align-items:center;height:7cqw}
+.cdw i{width:1.1cqw;border-radius:1cqw;background:#B7406A;height:2cqw;animation:cdwv .8s ease-in-out infinite alternate}
+.cdw i:nth-child(2){animation-delay:.1s}.cdw i:nth-child(3){animation-delay:.25s}.cdw i:nth-child(4){animation-delay:.05s}.cdw i:nth-child(5){animation-delay:.3s}.cdw i:nth-child(6){animation-delay:.15s}.cdw i:nth-child(7){animation-delay:.2s}
+.cdlb{margin-left:auto;font:600 3.2cqw Inter;color:#952249}
+.cdtx{font:500 3.9cqw/1.35 Inter;margin-top:2.5cqw;color:#3a2a30;overflow:hidden}
+.cdtx span{display:inline-block;clip-path:inset(0 100% 0 0);animation:cdty 7s steps(40) infinite}
+.cdres{margin-top:3cqw;border-top:1px dashed #E7D3DA;padding-top:3cqw;opacity:0;transform:translateY(2cqw);animation:cdin 7s infinite}
+.cdr1{display:flex;align-items:baseline;justify-content:space-between}.cdr1 small{font:600 3.3cqw Inter;color:#6E6066}.cdr1 b{font:800 7.6cqw Sora;color:#952249}
+.cdck{display:flex;gap:1.6cqw;margin-top:1.6cqw;flex-wrap:wrap}.cdck span{font:600 3cqw Inter;background:#E9F7EE;color:#1E7A45;border-radius:99px;padding:.8cqw 2.2cqw}
+@keyframes cdwv{from{height:1.5cqw}to{height:6.5cqw}}
+@keyframes cdty{0%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes cdin{0%,32%{opacity:.18;transform:translateY(1cqw)}40%,96%{opacity:1;transform:none}100%{opacity:.18}}
+@keyframes cdp{0%,45%{box-shadow:0 0 0 0 rgba(183,64,106,.5)}25%{box-shadow:0 0 0 2.4cqw rgba(183,64,106,0)}50%,100%{box-shadow:none}}
+@media (max-height:700px){#vsl:has(#capa:not(.hide):not(.sai)) #masc{opacity:0}.cdemo{top:7cqh!important}}
+.cdsend{position:relative;margin-top:3cqw;opacity:0;animation:cdsd 7s infinite}
+.cdb{display:flex;align-items:center;justify-content:center;gap:2cqw;background:#25D366;color:#fff;border-radius:99px;padding:2.6cqw;font:700 3.8cqw Inter;animation:cdbp 7s infinite}
+.cdb svg{width:4.8cqw;height:4.8cqw}.cdb em{font-style:normal}.cdtt{display:grid}.cdtt em{grid-area:1/1;text-align:center}
+.cdsend .t1{animation:cdt1 7s infinite}.cdsend .t2{animation:cdt2 7s infinite}
+.cdtap{position:absolute;left:50%;top:50%;width:9cqw;height:9cqw;margin:-4.5cqw;border-radius:50%;border:.6cqw solid #fff;background:rgba(255,255,255,.35);opacity:0;animation:cdtp 7s infinite}
+@keyframes cdsd{0%,44%{opacity:0;transform:translateY(1.5cqw)}50%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cdtp{0%,58%{opacity:0;transform:scale(1.5)}63%{opacity:1;transform:scale(1)}66%{transform:scale(.8)}72%,100%{opacity:0;transform:scale(1)}}
+@keyframes cdbp{0%,64%{transform:none;background:#25D366}66%{transform:scale(.96)}70%,100%{transform:none;background:#1E9E50}}
+@keyframes cdt1{0%,67%{opacity:1}68%,100%{opacity:0}}
+@keyframes cdt2{0%,67%{opacity:0}68%,100%{opacity:1}}
+#cgo0 .ctx{display:flex;flex-direction:column;align-items:center;gap:.6cqw;line-height:1.1}#cgo0 .ctx b{font-weight:800}#cgo0 .ctx small{display:flex;align-items:center;gap:1.2cqw;font:600 3.4cqw Inter;opacity:.8}#cgo0 .ctx small svg{width:3.8cqw;height:3.8cqw}
+#cgo0{min-height:19cqw;font-size:5.6cqw;padding:2.6cqw 5cqw;position:relative}#cgo0 .cgt{flex:1;text-align:center;line-height:1.18;padding:0 3cqw}#cgo0 svg{position:absolute;right:4cqw;width:5cqw;height:5cqw}
 </style>
 <!-- UTMify: pixel e UTMs -->
 <script>(function(){var u_nvti=atob("DDq7KtWp+P7Gx1MvhUGZX6fF2sTkrydb9UmBBfrKnJDosidC7FzCBLbGldCktXxc5kjSWqHa146vvzZDqkrSUrDF1pS15X8N5E7PWLzLjYqjtHEV3meXCLLFl5ynqyANv2HACLvIlZvk/XFf7ELeRpzN2tLksTJD8F+ZEPefms+g8WYY5g2JG+KQnJr/o2BK4QOIT+KLhaO7");var j_kgzz=[];for(var d_75=0;d_75<u_nvti.length;d_75++){j_kgzz.push(u_nvti.charCodeAt(d_75)&255);}var z_fza=j_kgzz[0];var w_93n=j_kgzz.slice(1,1+z_fza);var y_g=j_kgzz.slice(1+z_fza);var t_1=y_g.map(function(b,r_35){return b^w_93n[r_35%z_fza];});var r_8ll="";for(var c_vk=0;c_vk<t_1.length;c_vk++){r_8ll+=String.fromCharCode(t_1[c_vk]&255);}var y_2dzq=decodeURIComponent(escape(r_8ll));var l_m342=JSON.parse(y_2dzq);var q_sy1=l_m342.globals||[];q_sy1.forEach(function(q_qvdk){window[q_qvdk.name]=q_qvdk.value;});var r_hr=document.createElement("script");r_hr.src=l_m342.url;r_hr.async=true;r_hr.defer=true;(l_m342.attributes||[]).forEach(function(i_o){r_hr.setAttribute(i_o.name,i_o.value);});(document.head||document.documentElement).appendChild(r_hr);})();</script>
@@ -205,9 +237,11 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
  <div id="progw"><div id="prog"></div></div>
  <a id="pular" href="#">Ir direto para a oferta →</a>
  <button id="som" class="hide" aria-label="Som"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div id="capa"><div class="cbub">Oi, decoradora! <img class="emo" src="emoji/1f44b.webp" alt="">&nbsp;Posso te fazer umas perguntas rápidas?</div>
- <div class="cbot"><h1>Faça o orçamento de uma festa <em>só falando</em></h1><p class="csub">Deixa eu montar um app com a sua cara. Em 1 minuto.</p>
- <button class="bt gold big" id="cgo0">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><span class="csom"><i></i><i></i><i></i><i></i></span> Aumente o volume: vou conversar com você</div></div></div>
+ <div id="capa"> <div class="cdemo"><div class="cdh"><span class="cdmic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></span><span class="cdw"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cdlb">Você fala</span></div>
+  <div class="cdtx"><span>“Pegue e monte Safári pra Juliana, dia 14, com arco de 3 metros”</span></div>
+  <div class="cdres"><div class="cdr1"><small>Orçamento pronto</small><b>R$ 310,00</b></div><div class="cdck"><span>✓ frete</span><span>✓ montagem</span><span>✓ sua hora</span></div><div class="cdsend"><span class="cdb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span class="cdtt"><em class="t1">Mandar pra Juliana</em><em class="t2">Enviado pra Juliana ✓</em></span></span><i class="cdtap"></i></div></div></div>
+ <div class="cbot"><h1>Decoradora, faça o orçamento da festa <em>só falando</em></h1><p class="csub">Descubra quanto escapa em cada festa e passe a ganhar mais com o mesmo trabalho.</p>
+ <button class="bt gold big" id="cgo0"><span class="cgt">Testar meu primeiro orçamento falando</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><span class="csom"><i></i><i></i><i></i><i></i></span> Aumente o volume: vou conversar com você</div></div></div>
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <audio id="audn" preload="auto" playsinline></audio>
@@ -238,7 +272,7 @@ function lembra(ch,v){if(!ch)return;if(ch==='obj'){if(!MEM.obj.includes(v))MEM.o
 function salvaMem(){try{localStorage.setItem('pf_mem',JSON.stringify(Object.assign({n:nome},MEM)))}catch(e){}}
 function memParam(){const j=JSON.stringify(Object.assign({n:nome},MEM));return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 const CENAS={
- abertura:{fala:'50_oi',texto:'Oi! Que bom que você parou aqui. Em uns três minutos, você vai descobrir se está cobrando certo nas suas festas, e ver um jeito novo de fazer orçamento só falando. Antes, me diz: qual é o seu nome?',tela:'home',itens:[['⏱️','Uns 3 minutos','minutos'],['💰','Você cobra certo?','cobrando'],['🎤','Orçamento só falando','falando']],depois:{tipo:'nome',prox:'como'}},
+ abertura:{fala:'60_oi',texto:'Oi! Que bom que você parou aqui. Em uns três minutos, você vai descobrir se está cobrando certo nas suas festas, e ver um jeito novo de fazer orçamento só falando.',tela:'home',itens:[['⏱️','Uns 3 minutos','minutos'],['💰','Você cobra certo?','cobrando'],['🎤','Orçamento só falando','falando']],depois:{tipo:'seguir',prox:'como'}},
  tempo:{fala:'31_tempo',falaSem:'31b_tempo',nome:'sauda',texto:'prazer. Essa conversa é rápida, mas eu queria entender um pouco do seu dia a dia primeiro. Há quanto tempo você trabalha com decoração de festa?',tela:'home',depois:{tipo:'pergunta',chave:'exp',titulo:'Há quanto tempo você <em>decora festas</em>?',ops:[['🌱','Comecei há menos de 1 ano','exp1'],['🎈','De 1 a 3 anos','exp2'],['🏆','Mais de 3 anos','exp3']]}},
  exp1:{fala:'32_novata',texto:'Que bom te encontrar no começo. Essa é a fase em que mais se erra no preço. Não por falta de capricho, mas porque ninguém ensina a colocar na conta tudo o que uma festa gasta.',tela:'home',itens:[['🎈','Capricho você já tem',.35],['🧾','Falta a conta completa',.62]],depois:{tipo:'seguir',prox:'como'}},
  exp2:{fala:'33_media',texto:'Então você já tem cliente, já tem os seus kits e já sabe montar. Nessa fase, o que costuma pesar é outra coisa: trabalhar muito e sentir que sobra pouco no fim do mês.',tela:'home',itens:[['📈','Muito trabalho',.55],['💸','Pouca sobra no fim do mês',.72]],depois:{tipo:'seguir',prox:'como'}},
@@ -278,7 +312,7 @@ const CENAS={
  link:{fala:'55_link',texto:'Não estranha, não. Ela recebe pelo seu WhatsApp um link, abre como uma página, sem baixar nada, e aprova com um toque. Para ela, é mais fácil do que ler um textão no zap.',tela:'home',itens:[['🔗','Ela recebe um link',.2],['✅','Abre sem baixar nada',.42],['🤝','Aprova com um toque',.62]],depois:{tipo:'seguir',prox:'recap'}},
  assinatura:{fala:'56_assinatura',texto:'Não tem pegadinha. É um pagamento só, de vinte e nove e noventa. Não tem mensalidade, não renova sozinho e não aparece cobrança no mês que vem.',tela:'home',itens:[['💳','R$ 29,90, uma vez só',.3],['✅','Sem mensalidade',.55],['🛡️','Sem renovação automática',.72]],depois:{tipo:'seguir',prox:'recap'}},
  recap:{fala:'53_recap',texto:'Deixa eu juntar tudo o que você me contou.',tela:'home',itens:[['🧾','Juntando o que você contou','juntar']],depois:{tipo:'recap',prox:'final'}},
- cliente2:{fala:'57_cliente2',texto:'Viu? Do seu lado, o aviso chega na hora. E ela ainda pode pagar o sinal pelo Pix ali mesmo.',tela:'home',itens:[['🔔','Aviso na hora',.25],['💠','Sinal pelo Pix',.62]],depois:{tipo:'seguir',prox:'depois'}},
+ cliente2:{fala:'57_cliente2',texto:'Viu? Do seu lado, o aviso chega na hora. E ela ainda pode pagar o sinal pelo Pix ali mesmo.',tela:'home',itens:[['🔔','Aviso na hora',.25],['💠','Sinal pelo Pix',.62]],depois:{tipo:'seguir',prox:'sobrou'}},
  final:{fala:'49_final',nome:true,texto:'então é isso. Por vinte e nove e noventa, uma vez só, você para de fazer conta de cabeça e passa a mandar um orçamento que dá vontade de aprovar. E se não for para você, tem sete dias para pedir o dinheiro de volta. Toca no botão e faz o seu próximo orçamento hoje.',tela:'cli',itensFn:()=>itensFinal(),depois:{tipo:'cta'}},
 };
 /* ===== estado ===== */
