@@ -471,7 +471,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 })();
 
 /* barra fixa */
-const bar=$('#bar');addEventListener('scroll',()=>{const o=$('#oferta').getBoundingClientRect();bar.classList.toggle('on',scrollY>520&&!(o.top<innerHeight&&o.bottom>0))},{passive:true});
+const bar=$('#bar');const barUp=()=>{const vis=[...document.querySelectorAll('#hbtn,[data-plan],.hero .cta a,.hero .cta button')].some(e=>{if(e.closest('#bar'))return false;const r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-90&&r.bottom>60});bar.classList.toggle('on',scrollY>300&&!vis)};addEventListener('scroll',barUp,{passive:true});addEventListener('resize',barUp);
 /* por dentro do app: chamadas sobre as telas (x,y = ponto na tela do app, de 0 a 1) */
 const AS=[
  {img:'voz',t:['Fale, e o orçamento','sai pronto'],h:'Orçamento por voz',d:'Fale do jeito que você fala no áudio: cliente, tema, data, kit e balões. O app entende e monta tudo.',c:[['Toque e fale como num áudio','l',.5,.21,.30],['Dá para corrigir o que falou','r',.62,.56,.52],['Entende kit, data, tema e balões','l',.4,.81,.80]],k:['Funciona com o microfone do app ou do teclado','Acha o kit e as peças do seu acervo','Calcula o arco de balões sozinho']},
