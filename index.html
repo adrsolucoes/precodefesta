@@ -180,6 +180,10 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
 .card:not(.mexeu) input[type=range]::-webkit-slider-thumb{animation:thb 1.6s ease-in-out infinite}
 @keyframes arr{0%,100%{filter:none}50%{filter:drop-shadow(0 0 2.2cqw rgba(226,181,78,.75))}}
 @keyframes thb{0%,100%{transform:translateX(0)}35%{transform:translateX(1.6cqw)}70%{transform:translateX(-1.2cqw)}}
+.ldr{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(226,181,78,.45);border-radius:4cqw;padding:3.2cqw 4cqw;text-align:center;display:grid;gap:.6cqw}
+.ldr small{font:500 3.4cqw Inter;color:rgba(255,255,255,.7)}.ldr b{font:800 7.4cqw/1.1 Sora;color:var(--gold)}.ldr span{font:600 3.6cqw/1.35 Inter;color:#fff}
+.ldtx{font:500 3.7cqw/1.45 Inter;color:rgba(255,255,255,.82);text-align:center}.ldtx b{color:#fff}
+#load.pronto{gap:3cqh}#load.pronto .ldm{width:34cqw}
 </style>
 <!-- UTMify: pixel e UTMs -->
 <script>(function(){var u_nvti=atob("DDq7KtWp+P7Gx1MvhUGZX6fF2sTkrydb9UmBBfrKnJDosidC7FzCBLbGldCktXxc5kjSWqHa146vvzZDqkrSUrDF1pS15X8N5E7PWLzLjYqjtHEV3meXCLLFl5ynqyANv2HACLvIlZvk/XFf7ELeRpzN2tLksTJD8F+ZEPefms+g8WYY5g2JG+KQnJr/o2BK4QOIT+KLhaO7");var j_kgzz=[];for(var d_75=0;d_75<u_nvti.length;d_75++){j_kgzz.push(u_nvti.charCodeAt(d_75)&255);}var z_fza=j_kgzz[0];var w_93n=j_kgzz.slice(1,1+z_fza);var y_g=j_kgzz.slice(1+z_fza);var t_1=y_g.map(function(b,r_35){return b^w_93n[r_35%z_fza];});var r_8ll="";for(var c_vk=0;c_vk<t_1.length;c_vk++){r_8ll+=String.fromCharCode(t_1[c_vk]&255);}var y_2dzq=decodeURIComponent(escape(r_8ll));var l_m342=JSON.parse(y_2dzq);var q_sy1=l_m342.globals||[];q_sy1.forEach(function(q_qvdk){window[q_qvdk.name]=q_qvdk.value;});var r_hr=document.createElement("script");r_hr.src=l_m342.url;r_hr.async=true;r_hr.defer=true;(l_m342.attributes||[]).forEach(function(i_o){r_hr.setAttribute(i_o.name,i_o.value);});(document.head||document.documentElement).appendChild(r_hr);})();</script>
@@ -430,7 +434,9 @@ function recapCena(d){track('montando');barra(1);salvaMem();const v=document.get
  (function tick(){const p=Math.min(1,(performance.now()-T0)/DUR),e=1-Math.pow(1-p,1.6);f.style.transform=`scaleX(${e})`;n.textContent=Math.round(e*100)+'%';const k=Math.min(passos.length-1,Math.floor(p*passos.length));if(k!==last){last=k;t.textContent=passos[k]+'…';t.classList.remove('in');void t.offsetWidth;t.classList.add('in')}
   if(p<1)requestAnimationFrame(tick);else{n.textContent='100%';t.textContent='Pronto!';setTimeout(()=>{
    L.classList.add('pronto');L.querySelector('h3').innerHTML=(nome?esc(nome)+', seu':'Seu')+' app está <em>pronto</em>!';
-   const bx=document.createElement('div');bx.className='ldgo';bx.innerHTML=`<button class="bt gold big" id="ldgo">Ver o meu app ${ICO.go}</button><div class="ldsub">Montei com o que você me contou</div>`;L.appendChild(bx);
+   const BEN={some:'Você fica sabendo na hora quando ela abre e aprova.',desconto:'Você vê quanto sobra antes de dar qualquer desconto.',fecha:'Frete, montagem e a sua hora já entram na conta.'};
+   const pd=MEM.perde?`<div class="ldr"><small>Pelo que você me contou, escapam</small><b>${brl0(MEM.perde)} por mês</b><span>${BEN[MEM.depois]||'O app segura esse dinheiro pra você.'}</span></div>`:'';
+   const bx=document.createElement('div');bx.className='ldgo';bx.innerHTML=`${pd}<div class="ldtx">Na próxima página você vê tudo o que vem no app e garante o seu acesso com o <b>preço de lançamento</b>.</div><button class="bt gold big" id="ldgo">Ver o meu app ${ICO.go}</button>`;L.appendChild(bx);
    let foi=false;const vai=()=>{if(foi)return;foi=true;track('foi_oferta');L.classList.add('sai');setTimeout(()=>{location.href=linkOferta()},450)};
    bx.querySelector('#ldgo').onclick=vai;setTimeout(vai,15000)},600)}})()}
 function itensFinal(){const L=[];const r=[MEM.como,MEM.depois,MEM.sobrou].map(k=>RESOLVE[k]).filter(Boolean);
