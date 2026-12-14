@@ -386,8 +386,8 @@ function qrSVG(t){const q=qrM(t);if(!q)return'';const n=q.getModuleCount();let d
 const IMG={};let idb=null;
 function idbOpen(){return new Promise(r=>{try{const q=indexedDB.open('precodefesta-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
 function idbAll(){return new Promise(r=>{if(!idb)return r();try{const rq=idb.transaction('img').objectStore('img').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){IMG[c.key]=c.value;c.continue()}else r()};rq.onerror=()=>r()}catch(e){r()}})}
-function imgPut(k,v){IMG[k]=v;try{idb&&idb.transaction('img','readwrite').objectStore('img').put(v,k)}catch(e){}}
-function imgDel(k){delete IMG[k];try{idb&&idb.transaction('img','readwrite').objectStore('img').delete(k)}catch(e){}}
+function imgPut(k,v,semNuvem){IMG[k]=v;try{idb&&idb.transaction('img','readwrite').objectStore('img').put(v,k)}catch(e){}if(!semNuvem&&typeof cloudPush==='function')cloudPush()}
+function imgDel(k){delete IMG[k];try{idb&&idb.transaction('img','readwrite').objectStore('img').delete(k)}catch(e){}if(typeof cloudPush==='function')cloudPush()}
 function readImg(file,max,png){return new Promise(res=>{if(!file)return res(null);const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const g=cv.getContext('2d');if(!png){g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height)}g.drawImage(im,0,0,cv.width,cv.height);res({d:cv.toDataURL(png?'image/png':'image/jpeg',.74),w:cv.width,h:cv.height})};im.onerror=()=>{toast('Não consegui ler essa imagem');res(null)};im.src=r.result};r.readAsDataURL(file)})}
 const imgTag=k=>IMG[k]?`<img src="${IMG[k].d}" alt="">`:'';
 
@@ -420,7 +420,7 @@ function load(){try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch
 function norm(){if(!S)return;const d=defCfg();S.cfg=Object.assign(d,S.cfg||{});S.cfg.bal=Object.assign(defCfg().bal,S.cfg.bal||{});['pecas','kits','orcs'].forEach(k=>S[k]=S[k]||[]);S.seq=S.seq||S.orcs.length;
  for(const o of S.orcs){o.brief=o.brief||{};o.opts=o.opts||[];o.adds=o.adds||[];o.pags=o.pags||[];o.danos=o.danos||[];o.refs=o.refs||[];o.sep=o.sep||{};o.origem=o.origem||'';if(o.sinalPago&&!o.pags.length){o.pags.push({id:uid(),d:o.fechadoEm||o.criado||today(),v:calc(o).sinalV,t:'Sinal',forma:'Pix'})}delete o.sinalPago}
  for(const p of S.pecas)p.manut=p.manut||[]}
-let svT;function save(now){clearTimeout(svT);const f=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=S;toast('Memória do navegador cheia: faça uma cópia de segurança')}};now?f():svT=setTimeout(f,250)}
+let svT;function save(now){clearTimeout(svT);const f=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=S;toast('Memória do navegador cheia: faça uma cópia de segurança')}};now?f():svT=setTimeout(f,250);if(typeof cloudPush==='function')cloudPush()}
 const P=id=>S&&S.pecas.find(p=>p.id===id), K=id=>S&&S.kits.find(k=>k.id===id), O=id=>S&&S.orcs.find(o=>o.id===id);
 const sumFix=()=>S.cfg.fixos.reduce((a,f)=>a+num(f.v),0);
 
@@ -437,11 +437,11 @@ function seed(){
  S.kits.forEach(k=>k.passos=PASSOS);
  S.cfg.bairros=[{id:uid(),n:'Centro',v:30},{id:uid(),n:'Pituba',v:40},{id:uid(),n:'Lauro de Freitas',v:60}];
  S.seq=0;S.orcs=[];
- const d1=addD(today(),9),d2=addD(today(),10),d3=addD(today(),24),dPas=addD(today(),-345);
+ const d1=addD(today(),4),d2=addD(today(),10),d3=addD(today(),24),dPas=addD(today(),-345);
  const o0=newOrc('pm');Object.assign(o0,{ex:true,cli:{nome:'Ana Paula',whats:'71 99999-0001'},data:dPas,hora:'15:00',local:'Retirada no ateliê',tema:'Fazendinha',homen:'Helena',idade:'2',status:'fechado',origem:'Instagram',criado:addD(dPas,-20),enviado:addD(dPas,-20),fechadoEm:addD(dPas,-18)});
  o0.retDate=addD(dPas,-1);o0.devDate=addD(dPas,1);o0.itens=[{id:uid(),t:'kit',ref:S.kits[0].id,q:1}];
  const o1=newOrc('pm');Object.assign(o1,{ex:true,cli:{nome:'Ana Paula',whats:'71 99999-0001'},data:d1,hora:'15:00',local:'Retirada no ateliê',tema:'Jardim encantado',homen:'Helena',idade:'3',status:'fechado',origem:'Já é cliente',criado:addD(today(),-6),enviado:addD(today(),-6),fechadoEm:addD(today(),-5)});
- o1.retDate=addD(d1,-1);o1.devDate=addD(d1,1);o1.itens=[{id:uid(),t:'kit',ref:S.kits[0].id,q:1}];o1.brief={cores:'Rosa, lilás e verde',pers:'Fadas',painel:'Helena 3 anos'};
+ o1.retDate=addD(d1,-1);o1.devDate=addD(d1,1);o1.itens=[{id:uid(),t:'kit',ref:S.kits[0].id,q:1},{id:uid(),t:'bal',n:'Arco orgânico 2 m · rosa, lilás e verde',v:62,q:1,por:{'5':18,'9':16,'11':24,'16':3}}];o1.brief={cores:'Rosa, lilás e verde',pers:'Fadas',painel:'Helena 3 anos'};
  const o2=newOrc('pm');Object.assign(o2,{ex:true,cli:{nome:'Juliana Reis',whats:'71 98888-0002'},data:d2,hora:'16:00',local:'Retirada no ateliê',tema:'Safári',homen:'Miguel',idade:'1',status:'enviado',origem:'Instagram',criado:addD(today(),-3),enviado:addD(today(),-3)});
  o2.retDate=addD(d2,-1);o2.devDate=addD(d2,1);o2.lk='demo'+uid()+uid();o2.cv={abriu:addD(today(),-2)+'T14:05:00',ult:addD(today(),-1)+'T21:12:00',n:3};o2.itens=[{id:uid(),t:'kit',ref:S.kits[0].id,q:1},{id:uid(),t:'peca',ref:p.cil.id,q:1}];
  const o3=newOrc('comp');Object.assign(o3,{ex:true,cli:{nome:'Camila Souza',whats:'71 97777-0003'},data:d3,hora:'19:00',local:'Salão do condomínio, Rua das Flores 120, Pituba',bairro:'Pituba',freteFixo:40,tema:'Paris',homen:'Sofia',idade:'15',status:'rascunho',origem:'Indicação',criado:today()});
@@ -608,6 +608,7 @@ views.inicio=()=>{
   <div class="kpi"><small>Orçamentos no mês</small><b>${doMes.length}</b></div>
   <div class="kpi"><small>Taxa de fechamento</small><b>${taxa}%</b></div>
  </div>
+ ${pushCard()?`<div style="margin-top:12px">${pushCard()}</div>`:''}
  ${atn.length?`<div class="sec"><h2>Precisa da sua atenção</h2><div class="stack">${atn.slice(0,8).join('')}</div></div>`:''}
  <div class="sec"><div class="row sb"><h2>Próximas festas</h2><a class="btn g s" href="#agenda">Agenda</a></div>
  ${prox.length?prox.map(card).join(''):`<div class="card empty">${ill()}Nenhuma festa confirmada ainda. Quando a cliente pagar o sinal, registre o pagamento no orçamento.</div>`}</div>`};
@@ -823,6 +824,7 @@ views.orcamento=()=>{const o=O(cur),k=calc(o),c=S.cfg,cf=conflicts(o),st=STL[o.s
   ${has('termo')?`<button class="btn full" data-act="contrato">${I(IC.doc)} Gerar termo de reserva</button>`:`<button class="btn full" data-act="lockinfo" data-v="termo">${I(IC.lock)} Termo de reserva (Completo)</button>`}
   ${show('guia')&&o.itens.some(i=>i.t==='kit'||i.t==='peca')?`<button class="btn full" data-act="guia">${I(IC.list)} Guia de montagem pra cliente</button>`:''}
   ${show('sepconf')?`<div class="btns two"><button class="btn" data-act="sep" data-id="${o.id}">${I(IC.list)} Separar</button><button class="btn" data-act="confer" data-id="${o.id}">${I(IC.cam)} Conferir</button></div>`:''}
+  ${o.status==='fechado'?`<div class="stack sm"><b>Fotos da festa pronta</b><p class="mut sm" style="margin:0">Aparecem na sua vitrine online, só com o tema. Ótimo para mostrar para a próxima cliente.</p>${(o.fotos||[]).length?`<div class="row" style="gap:8px;flex-wrap:wrap">${o.fotos.map(k=>`<div style="position:relative"><img src="${esc(imgSrc(k))}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:12px"><button class="ib" data-act="fotodel" data-v="${esc(k)}" aria-label="Tirar foto" style="position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0">×</button></div>`).join('')}</div>`:''}<label class="btn full" style="cursor:pointer">${I(IC.cam)} Adicionar fotos da festa<input type="file" accept="image/*" multiple data-act2="fotoadd" style="display:none"></label></div>`:''}
   <button class="btn full" data-act="ics">${I(IC.cal)} Pôr na agenda do celular</button>
   <button class="btn full" data-act="msg" data-id="${o.id}" data-v="${o.status==='fechado'?3:1}">${I(IC.chat)} Mensagens prontas para ${esc(first(o.cli.nome)||'a cliente')}</button>
  </div></div>`};
@@ -852,7 +854,7 @@ views.agenda=()=>{if(!has('agenda'))return lockView('agenda','inicio');const t=t
  ${fr.length?`<div class="sec"><h2>Peças fora neste dia</h2><div class="card">${fr.map(([id,q])=>{const p=P(id);if(!p)return'';const l=num(p.qtd)-q;return`<div class="li"><div class="grow"><b>${esc(p.nome)}</b><small>${q} fora de ${p.qtd}</small></div><span class="pill ${l<0?'bad':l===0?'warn':'ok'}">${l<0?'Faltam '+(-l):l===0?'Todas fora':l+' livre'+(l>1?'s':'')}</span></div>`}).join('')}</div></div>`:''}`};
 
 /* ================= ferramentas ================= */
-views.ferramentas=()=>{const T=[['baloes',IC.balloon,'Calculadora de balões','Balões e pacotes por metro de arco, coluna ou painel'],['precos',IC.pin,'Preço da sua região','Quanto as decoradoras anunciam no seu estado'],['kits',IC.tag,'Kits e catálogo','Kits com foto e preço, e o catálogo em PDF'],['pecas',IC.box,'Acervo de peças','Desgaste, aluguel avulso, conserto e quanto rendeu'],['clientes',IC.user,'Clientes','Histórico e aniversários para a festa do ano que vem'],['financeiro',IC.money,'Dinheiro','A receber, recebido, relatório do mês e meta'],['compras',IC.cart,'Compras da semana','Balões e materiais de todas as festas numa lista'],['mensagens',IC.chat,'Mensagens prontas','Enviar, cobrar, "achei caro", sinal e devolução'],['empresa',IC.store,'Minha empresa','Logo, Pix, preços por data, frete, senha'],['ajuda',IC.ok,'Ajuda','Primeiros passos, dúvidas e suporte']];
+views.ferramentas=()=>{const T=[['baloes',IC.balloon,'Calculadora de balões','Balões e pacotes por metro de arco, coluna ou painel'],['precos',IC.pin,'Preço da sua região','Quanto as decoradoras anunciam no seu estado'],['vitrine',IC.store,'Vitrine online','Seus kits, fotos e datas livres num link para a bio'],['kits',IC.tag,'Kits e catálogo','Kits com foto e preço, e o catálogo em PDF'],['pecas',IC.box,'Acervo de peças','Desgaste, aluguel avulso, conserto e quanto rendeu'],['clientes',IC.user,'Clientes','Histórico e aniversários para a festa do ano que vem'],['financeiro',IC.money,'Dinheiro','A receber, recebido, relatório do mês e meta'],['compras',IC.cart,'Compras da semana','Balões e materiais de todas as festas numa lista'],['mensagens',IC.chat,'Mensagens prontas','Enviar, cobrar, "achei caro", sinal e devolução'],['empresa',IC.store,'Minha empresa','Logo, Pix, preços por data, frete, senha'],['ajuda',IC.ok,'Ajuda','Primeiros passos, dúvidas e suporte']];
  const vis=T.filter(x=>!(S.cfg.simples&&ADV[x[0]]));
  return`<h1 style="font-size:26px;margin-bottom:14px">Ferramentas</h1>
  <div class="tools">${vis.map(x=>`<button class="tool" data-act="go" data-v="${x[0]}"><span class="ic">${I(x[1])}</span><b>${x[2]}</b><small>${x[3]}</small>${lockBadge(x[0])}</button>`).join('')}
@@ -1011,7 +1013,7 @@ const TPL=[
  ['Lembrete de retirada ou montagem',o=>o.retira?`Oi, ${first(o.cli.nome)}! Lembrete: a retirada do seu kit é ${dl(o.retDate||o.data)}. Na hora a gente confere as peças juntas, e a devolução fica para ${dl(o.devDate||o.data)} até ${S.cfg.devHora}.\nPode trazer caixa ou sacola para levar com cuidado. 😊`:`Oi, ${first(o.cli.nome)}! Lembrete: a montagem da decoração é ${dl(o.data)}${o.hora?', com a festa às '+o.hora:''}. Preciso que o local esteja liberado com antecedência para eu chegar e deixar tudo pronto. Qualquer mudança, me avisa!`],
  ['Lembrete de devolução',o=>`Oi, ${first(o.cli.nome)}! Espero que a festa tenha sido linda! 💕\nLembrando que a devolução das peças é ${dl(o.devDate||o.data)} até ${S.cfg.devHora}. Na entrega a gente confere tudo juntas pela lista. Obrigada!`],
  ['Depois da festa (fotos e indicação)',o=>`Oi, ${first(o.cli.nome)}! Muito obrigada por escolher a ${S.cfg.nome||'nossa decoração'}! 🥰\nSe puder, me manda umas fotos da festa e conta o que achou? Ajuda muito o meu trabalho. E se alguma amiga precisar de decoração, vou adorar atender!`],
- ['Cobrar o restante',o=>{const k=calc(o);return`Oi, ${first(o.cli.nome)}! Tudo bem? Passando para lembrar do restante da decoração${o.data?' do dia '+dd(o.data):''}: ${brl(k.falta)}${k.danos?` (inclui ${brl(k.danos)} de peça que voltou danificada ou faltando, conforme o termo)`:''}.${S.cfg.pix?'\nChave Pix: '+S.cfg.pix:''}\nQualquer coisa, me chama!`}],
+ ['Cobrar o restante',o=>{const k=calc(o);return`Oi, ${first(o.cli.nome)}! Tudo bem? Passando para lembrar do restante da decoração${o.data?' do dia '+dd(o.data):''}: ${brl(k.falta)}${k.danos?` (inclui ${brl(k.danos)} de peça que voltou danificada ou faltando, conforme o termo)`:''}.${S.cfg.pix?'\nChave Pix: '+S.cfg.pix:''}${pixKey()&&k.falta>0?'\n\nPix copia e cola (já com o valor):\n'+brcode(k.falta,'ORC'+pad(o.num,4)+'R'):''}\nQualquer coisa, me chama!`}],
  ['Festa do próximo ano',o=>`Oi, ${first(o.cli.nome)}! Lembra da festa ${o.tema?o.tema+' ':''}${o.homen?'d'+(/a$/i.test(first(o.homen))?'a ':'o ')+first(o.homen):''} no ano passado? 🥹 O aniversário está chegando e eu já queria te oferecer prioridade na data${o.idade?` para os ${num(o.idade)+1} anos`:''}.\nSe já tiver um tema em mente, me conta que eu monto um orçamento!`]
 ];
 views.mensagens=()=>{const os=[...S.orcs].sort((a,b)=>(b.criado||'').localeCompare(a.criado||''));msgOrc=O(msgOrc)?msgOrc:os[0]?.id;const o=O(msgOrc);if(msgTpl>=TPL.length)msgTpl=0;
@@ -1266,7 +1268,7 @@ function lockCard(f){const l=LOCK[f];return`<div class="card stack" style="text-
 const lockBadge=f=>has(f)?'':`<span class="pill" style="align-self:flex-start;font-size:11.5px;padding:3px 8px">${I(IC.lock,'style="width:13px;height:13px"')} Completo</span>`;
 function dev(){let d;try{d=localStorage.getItem('pf:dev');if(!d){d=uid()+uid()+uid();localStorage.setItem('pf:dev',d)}}catch(e){d='sem-armazenamento'}return d}
 async function checkAcc(email){const r=await fetch('/api/acesso',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,device:dev()})});let j={};try{j=await r.json()}catch(e){}return{status:r.status,...j}}
-async function revalidate(){if(!PROD||!acc)return;if(Date.now()-(acc.ts||0)<7*864e5)return;try{const r=await checkAcc(acc.email);if(r.ok){acc={...acc,plano:r.plano,ts:Date.now()};localStorage.setItem(ACK,JSON.stringify(acc));render()}else if(r.status===403||r.status===404){localStorage.removeItem(ACK);acc=null;render()}}catch(e){}}
+async function revalidate(){if(!PROD||!acc)return;if(acc.tk&&Date.now()-(acc.ts||0)<7*864e5)return;try{const r=await checkAcc(acc.email);if(r.ok){acc={...acc,plano:r.plano,tk:r.tk||acc.tk||'',ts:Date.now()};localStorage.setItem(ACK,JSON.stringify(acc));render()}else if(r.status===403||r.status===404){localStorage.removeItem(ACK);acc=null;render()}}catch(e){}}
 function track(ev){try{window.clarity&&window.clarity('event',ev)}catch(e){}if(PROD&&acc){try{navigator.sendBeacon('/api/evento',new Blob([JSON.stringify({ev,email:acc.email})],{type:'application/json'}))}catch(e){}}}
 if(CONF.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CONF.clarity)}
 
@@ -1343,15 +1345,16 @@ views.cliente=()=>{const d=cvData,b=d.b,t=cvTot(),pix=d.px?brcodeRaw(d.px.k,d.px
  <h4 class="cvh4">Condições</h4><p class="cvp">${esc(d.co)}</p>
  <p class="hint" style="text-align:center;margin-top:18px">Orçamento nº ${pad(d.no,3)} · válido até ${dfull(d.va)}</p></div>`};
 function cvUpdate(){const t=cvTot();const tv=$('#cvt'),prev=num(String(tv?.dataset.v||t.tot));if(tv){countTo(tv,prev,t.tot);tv.dataset.v=t.tot}const s=$('#cvs');if(s)s.textContent=brl(t.sinal);const w=$('#cvwa');if(w)w.href=`https://wa.me/${cvData.b.w}?text=${encodeURIComponent(cvMsg())}`}
-function cvBoot(){try{cvData=JSON.parse(b64d(QS.get('o')))}catch(e){cvData=null}
+async function cvBoot(){try{if(QS.get('c')){const r=await fetch('/api/o?json=1&id='+encodeURIComponent(QS.get('c')),{cache:'no-store'});const j=await r.json();cvData=j.ok?j.d:null}else cvData=JSON.parse(b64d(QS.get('o')))}catch(e){cvData=null}
+ if(cvData){cvData.ad=cvData.ad||[];cvData.ops=cvData.ops||[];cvData.b=cvData.b||{};if(!cvData.ops.length)cvData=null}
  $('.nav').style.display='none';$('.top').style.display='none';
  if(!cvData){$('#view').innerHTML=`<div class="card empty">${ill()}Esse link de orçamento está incompleto. Peça um novo para a decoradora.</div>`;return}
- cvSel=cvData.rc||0;orcBeacon(cvData.lk,'abriu');document.title='Orçamento · '+(cvData.b.n||'Decoração');route='cliente';$('#view').innerHTML=views.cliente()}
+ cvSel=cvData.rc||0;orcBeacon(cvData.lk,'abriu',{cl:cvData.cl||''});document.title='Orçamento · '+(cvData.b.n||'Decoração');route='cliente';$('#view').innerHTML=views.cliente()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act2b]');if(!b||!cvData)return;const a=b.dataset.act2b;
  if(a==='cvop'){cvSel=num(b.dataset.v);const sy=scrollY;$('#view').innerHTML=views.cliente();scrollTo(0,sy);cvUpdate()}
  else if(a==='cvpix'){cvPix=!cvPix;const sy=scrollY;$('#view').innerHTML=views.cliente();scrollTo(0,sy)}
  else if(a==='cvcopy')copy(b.dataset.v);
- else if(a==='cvok'){const t=cvTot();if(!cvData.preview)orcBeacon(cvData.lk,'aprovou',{op:t.op.n,tot:t.tot,ad:cvData.ad.filter((x,i)=>cvAd[i]).map(x=>x.n).join(', ')});cvOk=true;setTimeout(()=>{const sy=scrollY;$('#view').innerHTML=views.cliente();scrollTo(0,sy)},400)}
+ else if(a==='cvok'){const t=cvTot();if(!cvData.preview)orcBeacon(cvData.lk,'aprovou',{cl:cvData.cl||'',op:t.op.n,tot:t.tot,ad:cvData.ad.filter((x,i)=>cvAd[i]).map(x=>x.n).join(', ')});cvOk=true;setTimeout(()=>{const sy=scrollY;$('#view').innerHTML=views.cliente();scrollTo(0,sy)},400)}
  else if(a==='cvback'){cvData=null;cvPix=false;cvSel=0;cvAd={};render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cvad===undefined||!cvData)return;cvAd[num(t.dataset.cvad)]=t.checked;if(cvPix){const sy=scrollY;$('#view').innerHTML=views.cliente();scrollTo(0,sy)}cvUpdate()});
 
@@ -1438,9 +1441,9 @@ const searchBox=(id,val,ph)=>`<div class="search"><svg class="i" viewBox="0 0 24
 function startDemo(){S={cfg:defCfg(),pecas:[],kits:[],orcs:[],seq:0};Object.assign(S.cfg,{nome:'Ateliê Exemplo Festas',whats:'(71) 99999-0000',insta:'@atelieexemplo',cidade:'Salvador, BA',pix:'atelie@exemplo.com',meta:3000,simples:false});seed();save(1)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;const o=S?O(cur):null;
  const A={
- accgo:async()=>{const em=$('#acce').value.trim();if(!em){toast('Digite o e-mail da compra');return}b.disabled=true;b.textContent='Conferindo…';try{const r=await checkAcc(em);if(r.ok){acc={email:r.email,plano:r.plano,ts:Date.now()};localStorage.setItem(ACK,JSON.stringify(acc));accMsg='';track('entrou');render()}else{accMsg=r.msg||'Não consegui liberar. Chame o suporte.';render()}}catch(err){accMsg='Sem conexão com a internet. Tente de novo.';render()}},
+ accgo:async()=>{const em=$('#acce').value.trim();if(!em){toast('Digite o e-mail da compra');return}b.disabled=true;b.textContent='Conferindo…';try{const r=await checkAcc(em);if(r.ok){acc={email:r.email,plano:r.plano,tk:r.tk||'',ts:Date.now()};localStorage.setItem(ACK,JSON.stringify(acc));accMsg='';track('entrou');b.textContent='Buscando seus dados…';await cloudPull();render();geoAuto();cloudBoot()}else{accMsg=r.msg||'Não consegui liberar. Chame o suporte.';render()}}catch(err){accMsg='Sem conexão com a internet. Tente de novo.';render()}},
  lockinfo:()=>openSheet(lockCard(v)+'<button class="btn full" style="margin-top:12px" data-act="close">Fechar</button>'),
- cvlink:()=>{if(!o.lk){o.lk=uid()+uid()+uid();save()}const url=linkCli(o);if(o.status==='rascunho'){o.status='enviado';o.enviado=today();save()}openSheet(`<h3>Orçamento em link</h3><div class="stack"><p class="mut" style="margin:0">A cliente abre no celular, escolhe a opção, marca os adicionais e toca em "Quero reservar". A mensagem chega no seu WhatsApp já escrita.</p>
+ cvlink:async()=>{if(!o.lk){o.lk=uid()+uid()+uid();save()}b.disabled=true;const url=await shortLink(o);b.disabled=false;if(o.status==='rascunho'){o.status='enviado';o.enviado=today();save()}openSheet(`<h3>Orçamento em link</h3><div class="stack"><p class="mut" style="margin:0">A cliente abre no celular, escolhe a opção, marca os adicionais e toca em "Quero reservar". A mensagem chega no seu WhatsApp já escrita.</p>
   <div class="msg" style="font-size:12.5px;max-height:90px;overflow:auto">${esc(url)}</div>
   ${o.cli.whats?`<a class="btn w full" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.cli.whats)}?text=${encodeURIComponent(`Oi, ${first(o.cli.nome)}! Preparei o seu orçamento${o.tema?' da festa '+o.tema:''}. Abra o link, escolha a opção que mais combina e reserve por lá:\n${url}`)}">${I(IC.wa)} Mandar o link para ${esc(first(o.cli.nome))}</a>`:''}
   <button class="btn full" data-act="cvcp" data-v="${esc(url)}">${I(IC.copy)} Copiar link</button>
@@ -1609,6 +1612,7 @@ document.addEventListener('change',async e=>{const t=e.target,o=O(cur);
  if(t.dataset.act2==='bairro'&&o){const b=S.cfg.bairros.find(x=>x.id===t.value);if(b){o.bairro=b.n;o.freteFixo=num(b.v)}else{o.bairro='';o.freteFixo=0}const ff=$('#f-ff');if(ff)ff.value=nf(o.freteFixo,2);save();live();return}
  if(t.dataset.act2==='logo'){const r=await readImg(t.files[0],360,true);if(r){S.cfg.logo=r.d;S.cfg.lw=r.w;S.cfg.lh=r.h;save(1);render();toast('Logo atualizada')}return}
  if(t.dataset.act2==='kfoto'){const r=await readImg(t.files[0],900);if(r){const k='k_'+kitEd.id+'_'+uid();imgPut(k,r);kitEd.foto=k;drawKit()}return}
+ if(t.dataset.act2==='fotoadd'&&o){o.fotos=o.fotos||[];for(const f of t.files){const r=await readImg(f,1200);if(r){const k='f_'+o.id+'_'+uid();imgPut(k,r);o.fotos.push(k)}}save();rerender();toast('Fotos salvas. Atualize a vitrine para elas aparecerem.');return}
  if(t.dataset.act2==='refadd'&&o){for(const f of t.files){const r=await readImg(f,900);if(r){const k='r_'+o.id+'_'+uid();imgPut(k,r);o.refs.push(k)}}save();rerender();return}
  if(t.dataset.act2==='cfadd'&&o){o.conf=o.conf||{};const kk=t.dataset.k;o.conf[kk]=o.conf[kk]||[];for(const f of t.files){const r=await readImg(f,900);if(r){const k='c_'+o.id+'_'+uid();imgPut(k,r);o.conf[kk].push(k)}}save();confSheet(o);return}
  if(t.dataset.act2==='bkin'){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.cfg||!Array.isArray(d.orcs))throw 0;const im=d._img||{};delete d._img;for(const k in im)imgPut(k,im[k]);S=d;norm();save(1);closeSheet();go('inicio');toast('Dados restaurados')}catch(err){toast('Esse arquivo não é uma cópia do app')}};r.readAsText(f);return}
@@ -1697,6 +1701,7 @@ function vzRes(R){if(!vz.txt.trim())return'';return`<div class="vzr"><b class="s
 function vozHTML(){const R=parseVoz(vz.txt);return`<h3>Fale o orçamento</h3><div class="vz">
  <button class="mic ${vz.on?'on':''}" data-act="vzmic" aria-label="${vz.on?'Parar de ouvir':'Começar a ouvir'}">${I(IC.mic)}</button>
  <p class="mut sm" id="vzst" style="margin:0">${vzSt()}</p></div>
+ ${(typeof INAPP!=='undefined'&&INAPP)||!SR?`<div class="alert" style="margin:10px 0 0"><div class="grow"><b>${INAPP?'Você abriu por dentro do Instagram':'Este navegador não tem o microfone do app'}</b><p>${INAPP?'Aqui o microfone do app não abre. ':''}Toque na caixa abaixo e use o <b>microfone do teclado</b>: funciona igual.${INAPP?(/android/i.test(navigator.userAgent)?' Ou abra no Chrome:':' Ou toque nos três pontinhos lá em cima e escolha "Abrir no navegador".'):''}</p>${INAPP&&/android/i.test(navigator.userAgent)?`<a class="btn s" style="margin-top:8px" href="intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>`:''}</div></div>`:''}
  <div class="vzex">Exemplo: <i>"Pegue e monte Essencial pra Juliana, tema Safári, festa do Miguel, 1 ano, dia 14 de março, mais 2 cilindros e arco de balões de 3 metros"</i></div>
  <label class="f"><span>O que você falou (dá para corrigir)</span><textarea class="x" id="vzt" rows="3" placeholder="Fale no microfone ou digite aqui">${esc(vz.txt)}</textarea></label>
  <div id="vzr">${vzRes(R)}</div>
@@ -1807,8 +1812,79 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.addEventListener('load',()=>{if(['orcamento','novo'].includes(route))render()});
 
+
+/* ================= nuvem, avisos, link curto, vitrine (dez/2026) ================= */
+const CLOUD={on:()=>!!(PROD&&acc&&acc.tk&&!DEMO),t:null,run:false};
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({email:acc&&acc.email,tk:acc&&acc.tk},body||{}))});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.ok===false){const er=new Error(j.msg||'erro');er.status=r.status;throw er}return j}
+function cloudPush(){if(!CLOUD.on()||!S)return;try{localStorage.setItem('pf:sujo','1')}catch(e){}clearTimeout(CLOUD.t);CLOUD.t=setTimeout(cloudPushNow,3500)}
+async function cloudPushNow(){if(!CLOUD.on()||!S||CLOUD.run)return;CLOUD.run=true;try{
+ const at=Date.now();await api('/api/dados',{op:'put',data:S,at});localStorage.setItem('pf:nuvem',String(at));localStorage.removeItem('pf:sujo');
+ let sent={};try{sent=JSON.parse(localStorage.getItem('pf:nuvemimg')||'{}')}catch(e){}
+ for(const k in IMG){const v=typeof IMG[k]==='string'?IMG[k]:JSON.stringify(IMG[k]);const h=v.length+':'+v.slice(-20);if(sent[k]===h||v.length>590000)continue;try{await api('/api/dados',{op:'img',k,v});sent[k]=h;localStorage.setItem('pf:nuvemimg',JSON.stringify(sent))}catch(e){}}
+ for(const k in sent)if(!(k in IMG)){try{await api('/api/dados',{op:'imgdel',k})}catch(e){}delete sent[k]}
+ localStorage.setItem('pf:nuvemimg',JSON.stringify(sent));
+}catch(e){if(e.status===401){acc.tk='';try{localStorage.setItem(ACK,JSON.stringify(acc))}catch(_){}}}finally{CLOUD.run=false}}
+// traz da nuvem: no aparelho novo (sem dados) ou quando outro aparelho salvou depois e aqui não tem nada pendente
+async function cloudPull(){if(!CLOUD.on())return false;try{
+ const j=await api('/api/dados',{op:'get'});if(!j.data)return false;
+ const local=Number(localStorage.getItem('pf:nuvem')||0),sujo=localStorage.getItem('pf:sujo')==='1',vazio=!S||(!S.orcs.length&&!S.kits.some(k=>!k.ex));
+ if(!vazio&&(sujo||j.at<=local))return false;
+ S=j.data;norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}localStorage.setItem('pf:nuvem',String(j.at));
+ let sent={};for(const k of j.imgs||[]){if(IMG[k])continue;try{const g=await api('/api/dados',{op:'getimg',k});if(g.v){const v=g.v.startsWith('{')?JSON.parse(g.v):g.v;imgPut(k,v,1);const vv=g.v;sent[k]=vv.length+':'+vv.slice(-20)}}catch(e){}}
+ localStorage.setItem('pf:nuvemimg',JSON.stringify(sent));return true}catch(e){return false}}
+async function cloudBoot(){if(!CLOUD.on())return;if(await cloudPull()){toast('Seus dados foram trazidos da nuvem');render()}else if(localStorage.getItem('pf:sujo')==='1'||!localStorage.getItem('pf:nuvem'))cloudPush()}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* estado e cidade pelo IP (preenche o "Preço da sua região" sozinho) */
+async function geoAuto(){if(!PROD||!S||S.cfg.uf)return;try{const g=await (await fetch('/api/geo',{cache:'no-store'})).json();if(g.country==='BR'&&UFS[g.uf]){S.cfg.uf=g.uf;if(!S.cfg.cidade&&g.city)S.cfg.cidade=g.city+', '+g.uf;save()}}catch(e){}}
+
+/* avisos no celular (Web Push) */
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent),STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|musical_ly|TikTok|Snapchat|Pinterest|WhatsApp/i.test(navigator.userAgent);
+const pushPode=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushLigado=()=>pushPode()&&Notification.permission==='granted'&&localStorage.getItem('pf:push')==='1';
+function u8(b){const p='='.repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+async function pushOn(){if(!CLOUD.on()){toast('Os avisos funcionam no app publicado, depois de entrar com o e-mail da compra');return}
+ if(IOS&&!STANDALONE){openSheet(installHTML('No iPhone, os avisos só funcionam com o app instalado na tela. Instale e abra pelo ícone, depois ligue os avisos.'));return}
+ if(!pushPode()){toast('Este navegador não aceita avisos. Use o Chrome ou o Safari.');return}
+ try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Avisos bloqueados. Libere nas configurações do navegador.');return}
+  const reg=await navigator.serviceWorker.ready;const {pub}=await (await fetch('/api/push')).json();if(!pub){toast('Avisos ainda não configurados');return}
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});
+  await api('/api/push',{sub:sub.toJSON(),teste:1});localStorage.setItem('pf:push','1');toast('Avisos ligados neste celular');render()}catch(e){toast('Não consegui ligar os avisos agora')}}
+function installHTML(topo){return`<h3>Instalar na tela do celular</h3><div class="stack">${topo?`<p class="mut" style="margin:0">${topo}</p>`:''}<div class="card" style="box-shadow:none"><b>iPhone (Safari)</b><p class="mut sm" style="margin:4px 0 0">Toque no botão de compartilhar (o quadrado com a seta) e depois em "Adicionar à Tela de Início".</p></div><div class="card" style="box-shadow:none"><b>Android (Chrome)</b><p class="mut sm" style="margin:4px 0 0">Toque nos três pontinhos e depois em "Instalar app" ou "Adicionar à tela inicial".</p></div><button class="btn full" data-act="close">Entendi</button></div>`}
+function pushCard(){if(!PROD||!acc||DEMO||pushLigado()||localStorage.getItem('pf:pushno'))return'';
+ return`<div class="alert"><span>${I(IC.bell||IC.ok)}</span><div class="grow"><b>Saiba na hora quando ela abrir ou aprovar</b><p>${IOS&&!STANDALONE?'Instale o app na tela do iPhone e ligue os avisos.':'Ligue os avisos neste celular. Chega mesmo com o app fechado.'}</p><div class="row" style="gap:8px;margin-top:8px"><button class="btn s p" data-act="pushon">Ligar avisos</button><button class="btn s g" data-act="pushno">Agora não</button></div></div></div>`}
+
+/* link curto do orçamento (com prévia bonita no WhatsApp) */
+const hashS2=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+async function shortLink(o){const longo=linkCli(o);if(!CLOUD.on())return longo;const d=pack(o),h=hashS2(JSON.stringify(d));
+ if(o.sl&&o.sl.h===h)return location.origin+'/o/'+o.sl.id;
+ try{const j=await api('/api/o',{lk:o.lk,d});o.sl={id:j.id,h};save();return location.origin+'/o/'+j.id}catch(e){return longo}}
+
+/* vitrine online: kits, fotos de festas e datas ocupadas num link para a bio */
+function thumb(src,max=520,q=.72){return new Promise(r=>{if(!src)return r('');const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);r(cv.toDataURL('image/jpeg',q))};im.onerror=()=>r('');im.src=src})}
+const imgSrc=k=>{const v=k&&IMG[k];return v?(typeof v==='string'?v:v.d):''};
+async function vitrineDados(){const c=S.cfg,t=today(),fim=addD(t,120),cap=num(c.capDia)||1,cnt={};
+ for(const o of S.orcs)if(o.status==='fechado'&&o.data&&o.data>=t&&o.data<=fim)cnt[o.data]=(cnt[o.data]||0)+1;
+ const kits=[];for(const kt of S.kits.filter(k=>!k.ex||S.kits.every(x=>x.ex)).slice(0,24)){const pr=num(kt.preco)>0?num(kt.preco):Math.round(kitCalc(kt).sug);
+  kits.push({n:kt.nome,tp:(TIPOS[kt.tipo]||{}).n||'',p:pr,i:(kt.pecas||[]).map(p=>{const pp=P(p.id);return pp?(num(p.q)>1?p.q+' ':'')+pp.nome.toLowerCase():''}).filter(Boolean).slice(0,8).join(', '),f:await thumb(imgSrc(kt.foto))})}
+ const fotos=[];for(const o of S.orcs.filter(o=>o.fotos&&o.fotos.length).sort((a,b)=>(b.data||'').localeCompare(a.data||'')))for(const k of o.fotos){if(fotos.length>=9)break;const f=await thumb(imgSrc(k),700,.7);if(f)fotos.push({f,t:o.tema||''})}
+ return{n:c.nome||'Decoração de festas',c:c.cor||'#952249',w:waNum(c.whats),ig:c.insta||'',ci:c.cidade||'',logo:await thumb(c.logo||'',240,.85),kits,fotos,oc:Object.keys(cnt).filter(d=>cnt[d]>=cap).sort(),at:t}}
+views.vitrine=()=>{const v=S.cfg.vitrine;return`<div class="row" style="margin-bottom:14px"><button class="ib" data-act="go" data-v="ferramentas" aria-label="Voltar">${I(IC.back)}</button><h1 style="font-size:22px">Vitrine online</h1></div>
+ <div class="card stack"><p style="margin:0">Um link com os seus kits, o preço "a partir de", fotos de festas que você fez e as datas que já estão ocupadas. Coloque na bio do Instagram e mande para quem pergunta "quais kits você tem?".</p>
+ <p class="mut sm" style="margin:0">Não aparece nome de cliente. Só as datas ocupadas e o tema das festas das fotos.</p>
+ ${v?`<div class="msg" style="font-size:13px">${esc(location.origin+'/v/'+v)}</div><div class="btns two"><button class="btn" data-act="cvcp" data-v="${esc(location.origin+'/v/'+v)}">${I(IC.copy)} Copiar link</button><a class="btn" target="_blank" rel="noopener" href="/v/${esc(v)}">Ver a vitrine</a></div>`:''}
+ <button class="btn p full" data-act="vitpub">${I(IC.spark)} ${v?'Atualizar a vitrine':'Criar a minha vitrine'}</button>
+ ${CLOUD.on()?'':`<p class="hint" style="margin:0">A vitrine fica no ar quando você entra no app publicado com o e-mail da compra.</p>`}
+ <p class="hint" style="margin:0">Atualize sempre que mudar preço, kit ou fechar uma data nova.</p></div>`};
+async function vitPub(b){if(!CLOUD.on()){toast('Entre com o e-mail da compra no app publicado para criar a vitrine');return}
+ if(b){b.disabled=true;b.textContent='Publicando…'}try{const d=await vitrineDados();const j=await api('/api/v',{d});S.cfg.vitrine=j.slug;save();track('vitrine');toast('Vitrine no ar');render()}catch(e){toast(e.status===413?'Fotos demais: tire algumas e tente de novo':'Não consegui publicar agora');if(b){b.disabled=false;b.textContent='Tentar de novo'}}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
+ if(a==='pushon'){e.preventDefault();pushOn()}else if(a==='pushno'){e.preventDefault();localStorage.setItem('pf:pushno','1');render()}else if(a==='vitpub'){e.preventDefault();vitPub(b)}
+ else if(a==='fotodel'){e.preventDefault();const o=O(cur);if(!o||!o.fotos)return;o.fotos=o.fotos.filter(k=>k!==b.dataset.v);imgDel(b.dataset.v);save();rerender()}});
 window.__pf={parseVoz:t=>parseVoz(t),calc:o=>calc(o),brcode:(v,t)=>brcode(v,t),brcodeRaw,crc16,extenso,parcelas:v=>parcelas(v),get S(){return S}};
-(async()=>{if(QS.has('o')){cvBoot();return}await idbOpen();await idbAll();load();if(DEMO&&!S)startDemo();if(location.hash==='#novo'||location.hash==='#orcamento')history.replaceState(null,'','#inicio');render();revalidate();orcSync(1)})();
+(async()=>{if(QS.has('o')||QS.has('c')){cvBoot();return}await idbOpen();await idbAll();load();if(DEMO&&!S)startDemo();if(CLOUD.on()&&(await cloudPull()))toast('Seus dados foram trazidos da nuvem');if(location.hash==='#novo'||location.hash==='#orcamento')history.replaceState(null,'','#inicio');render();revalidate();orcSync(1);geoAuto();cloudBoot()})();
 }
 </script>
 </body>

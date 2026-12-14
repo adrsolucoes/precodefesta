@@ -1,5 +1,5 @@
 // O app chama esta rota com o e-mail da compra. Libera até MAX_APARELHOS aparelhos por compra.
-import { getCompra, setCompra, readBody, normEmail } from './_db.js';
+import { getCompra, setCompra, readBody, normEmail, tokenDe } from './_db.js';
 const MAX = Number(process.env.MAX_APARELHOS || 3);
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, msg: 'Use POST' });
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
       if (c.devices.length >= MAX) return res.status(403).json({ ok: false, msg: `Esse e-mail já está em ${MAX} aparelhos. Chame o suporte para liberar um novo.` });
       c.devices.push(device); await setCompra(email, c);
     }
-    return res.status(200).json({ ok: true, email, plano: process.env.PLANO_UNICO === 'nao' ? (c.plano || 'basico') : 'completo' });
+    return res.status(200).json({ ok: true, email, tk: tokenDe(email), plano: process.env.PLANO_UNICO === 'nao' ? (c.plano || 'basico') : 'completo' });
   } catch (e) {
     return res.status(500).json({ ok: false, msg: 'Erro no servidor. Tente de novo em instantes.', erro: String(e.message || e) });
   }
