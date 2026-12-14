@@ -318,6 +318,39 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
 .ofbtn:active{transform:scale(.98)}
 .ofgar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--mut);margin-top:12px}.ofgar img{width:20px;height:20px}
 @media (max-width:350px){.ofi{font-size:11px}.ofi img{width:40px;height:40px}.ofgrid.s .ofi{font-size:10px}.ofgrid.s .ofi img{width:32px;height:32px}.ofpr b{font-size:46px}}
+
+.ofde{font-size:15px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}.ofde s{color:#9a8a90}
+.ofoff{background:#E0102E;color:#fff;font:800 12.5px Inter;padding:4px 9px;border-radius:99px;letter-spacing:.02em;box-shadow:0 6px 14px -6px rgba(224,16,46,.7)}
+.ofi img{border-radius:12px}
+.kd{position:fixed;inset:0;z-index:120;background:rgba(30,8,18,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.kd.on{opacity:1;visibility:visible}
+.kdc{position:relative;width:100%;max-width:380px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border:2px solid #13A85F;border-radius:24px;padding:14px 16px 12px;text-align:center;transform:translateY(14px) scale(.98);transition:transform .2s}
+.kd.on .kdc{transform:none}
+.kdx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer;z-index:2}
+.kdi{width:150px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(60,10,30,.5);background:#f4eef1}
+.kdi img{display:block;width:100%;height:auto;aspect-ratio:600/700;object-fit:cover;object-position:top;max-width:none}
+.kdt{display:inline-block;margin:12px 0 4px;background:#E6F7EE;color:#0E7A45;font:700 12px Inter;padding:4px 10px;border-radius:99px}
+.kdn{font:700 20px Sora;letter-spacing:-.02em;margin:2px 0 8px;color:var(--ink)}
+.kdl{list-style:none;padding:0;margin:0 0 6px;text-align:left;display:grid;gap:8px;font-size:14px;line-height:1.4;color:#3d2a31}
+.kdl li{display:flex;gap:8px}.kdl li:before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:#E6F7EE;color:#13A85F;font:800 11px/18px Inter;text-align:center;margin-top:1px}
+.kdf{position:sticky;bottom:-12px;background:#fff;margin:8px -16px -12px;padding:10px 16px 8px;border-top:1px solid var(--line)}
+.kdp{font-size:13px;color:var(--mut);margin-bottom:8px;white-space:nowrap}.kdp b{font:700 19px Sora;color:var(--ink);margin-left:4px}
+.kdf .ofbtn{min-height:52px;font-size:15px}
+.kdv{all:unset;cursor:pointer;display:block;margin:8px auto 0;font-size:13px;font-weight:600;text-decoration:underline;color:var(--ink)}
+
+/* botão de compra: ondinhas e brilho */
+.ofbtn{position:relative;isolation:isolate;overflow:visible}
+.ofbtn::before,.ofbtn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(43,212,127,.55);z-index:-1;animation:onda 2.4s ease-out infinite}
+.ofbtn::after{animation-delay:1.2s}
+@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.12,1.45);opacity:0}}
+.ofbtn>span{display:inline-block;animation:seta 1.4s ease-in-out infinite}
+@keyframes seta{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.ofbtn .brilho{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.ofbtn .brilho::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,55%{left:-60%}85%,100%{left:130%}}
+.ofc .ofbtn{transform:scale(.92);opacity:.4;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.ofc.in .ofbtn,.ofc .ofbtn.vis{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.ofbtn::before,.ofbtn::after,.ofbtn>span,.ofbtn .brilho::after{animation:none}}
 </style>
 <!-- UTMify: pixel e UTMs -->
 <script>(function(){var u_nvti=atob("DDq7KtWp+P7Gx1MvhUGZX6fF2sTkrydb9UmBBfrKnJDosidC7FzCBLbGldCktXxc5kjSWqHa146vvzZDqkrSUrDF1pS15X8N5E7PWLzLjYqjtHEV3meXCLLFl5ynqyANv2HACLvIlZvk/XFf7ELeRpzN2tLksTJD8F+ZEPefms+g8WYY5g2JG+KQnJr/o2BK4QOIT+KLhaO7");var j_kgzz=[];for(var d_75=0;d_75<u_nvti.length;d_75++){j_kgzz.push(u_nvti.charCodeAt(d_75)&255);}var z_fza=j_kgzz[0];var w_93n=j_kgzz.slice(1,1+z_fza);var y_g=j_kgzz.slice(1+z_fza);var t_1=y_g.map(function(b,r_35){return b^w_93n[r_35%z_fza];});var r_8ll="";for(var c_vk=0;c_vk<t_1.length;c_vk++){r_8ll+=String.fromCharCode(t_1[c_vk]&255);}var y_2dzq=decodeURIComponent(escape(r_8ll));var l_m342=JSON.parse(y_2dzq);var q_sy1=l_m342.globals||[];q_sy1.forEach(function(q_qvdk){window[q_qvdk.name]=q_qvdk.value;});var r_hr=document.createElement("script");r_hr.src=l_m342.url;r_hr.async=true;r_hr.defer=true;(l_m342.attributes||[]).forEach(function(i_o){r_hr.setAttribute(i_o.name,i_o.value);});(document.head||document.documentElement).appendChild(r_hr);})();</script>
@@ -379,34 +412,43 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
 <section id="oferta" style="background:var(--bg2);padding-top:18px">
  <div class="wrap" style="max-width:460px">
   <div class="ofc rv">
-   <div class="ofbadge">Pagamento único · sem mensalidade</div>
+   <div class="ofbadge">Oferta especial de lançamento</div>
    <img class="ofimg" src="imgp/kit.jpg" alt="O app Preço de Festa no celular" width="1200" height="900">
    <h2 class="oft">App Preço de Festa</h2>
    <p class="ofp hide" id="ofp"></p>
    <div class="ofgrid">
-    <button type="button" class="ofi" data-d="Você fala o pedido como um áudio do zap e o orçamento sai pronto."><img src="emoji/1f3a4.png" alt=""><span>Orçamento falando</span></button>
-    <button type="button" class="ofi" data-d="Frete, montagem, desgaste das peças e a sua hora já entram na conta. E mostra quanto fica no seu bolso."><img src="emoji/1f9ee.png" alt=""><span>Preço certo</span></button>
-    <button type="button" class="ofi" data-d="A cliente recebe um link bonito, escolhe entre 3 pacotes, aprova e já vê o Pix do sinal."><img src="emoji/1f517.png" alt=""><span>Link pra cliente</span></button>
-    <button type="button" class="ofi" data-d="Avisa quando a mesma peça está reservada em duas festas e monta o roteiro do dia."><img src="emoji/1f4c5.png" alt=""><span>Agenda das peças</span></button>
+    <button type="button" class="ofi" data-k="voz"><img src="imgp/ic_voz.png" alt="" width="46" height="46"><span>Orçamento falando</span></button>
+    <button type="button" class="ofi" data-k="preco"><img src="imgp/ic_preco.png" alt="" width="46" height="46"><span>Preço certo</span></button>
+    <button type="button" class="ofi" data-k="cliente"><img src="imgp/ic_cliente.png" alt="" width="46" height="46"><span>Link pra cliente</span></button>
+    <button type="button" class="ofi" data-k="agenda"><img src="imgp/ic_agenda.png" alt="" width="46" height="46"><span>Agenda das peças</span></button>
    </div>
    <div class="ofmais">
     <div class="ofmt">+ tudo isso também</div>
     <div class="ofgrid s">
-     <button type="button" class="ofi" data-d="Quantos balões de cada tamanho para o arco, a coluna ou o painel, e quanto custam."><img src="emoji/1f388.png" alt=""><span>Calculadora de balões</span></button>
-     <button type="button" class="ofi" data-d="Quanto as decoradoras do seu estado anunciam, para você não cobrar fora da realidade."><img src="emoji/1f4cd.png" alt=""><span>Preço da região</span></button>
-     <button type="button" class="ofi" data-d="Você recebe um aviso no celular quando a cliente abre e quando aprova."><img src="emoji/1f514.png" alt=""><span>Aviso da cliente</span></button>
-     <button type="button" class="ofi" data-d="Termo de reserva pronto, com as regras de sinal, devolução e peças."><img src="emoji/1f4c4.png" alt=""><span>Termo de reserva</span></button>
-     <button type="button" class="ofi" data-d="Um link com seus kits, fotos e datas livres para pôr na bio do Instagram."><img src="emoji/1f5bc.png" alt=""><span>Vitrine online</span></button>
+     <button type="button" class="ofi" data-k="baloes"><img src="imgp/ic_baloes.png" alt="" width="46" height="46"><span>Calculadora de balões</span></button>
+     <button type="button" class="ofi" data-k="regiao"><img src="imgp/ic_regiao.png" alt="" width="46" height="46"><span>Preço da região</span></button>
+     <button type="button" class="ofi" data-k="aviso"><img src="imgp/ic_aviso.png" alt="" width="46" height="46"><span>Aviso da cliente</span></button>
+     <button type="button" class="ofi" data-k="termo"><img src="imgp/ic_termo.png" alt="" width="46" height="46"><span>Termo de reserva</span></button>
+     <button type="button" class="ofi" data-k="vitrine"><img src="imgp/ic_vitrine.png" alt="" width="46" height="46"><span>Vitrine online</span></button>
     </div>
    </div>
-   <p class="ofdet" id="ofdet">Toque num item para ver o que ele faz</p>
+   <p class="ofdet">Toque num item para ver o que vem</p>
+   <div class="ofde">De <s>R$ 67,00</s><span class="ofoff">55% OFF</span></div>
    <div class="ofpr"><small>R$</small><b id="p-preco"></b></div>
-   <div class="ofsub">pagamento único · acesso vitalício · Android e iPhone</div>
-   <a class="ofbtn" href="#" data-plan>Quero o meu app <span>→</span></a>
+   <div class="ofsub">pagamento único · acesso vitalício</div>
+   <a class="ofbtn" href="#" data-plan><i class="brilho"></i>Quero o meu app <span>→</span></a>
    <div class="ofgar"><img src="emoji/1f6e1.png" alt="">Garantia incondicional de 7 dias</div>
   </div>
  </div>
 </section>
+<div class="kd" id="kd" role="dialog" aria-modal="true" aria-labelledby="kdn"><div class="kdc">
+ <button type="button" class="kdx" id="kdx" aria-label="Fechar">✕</button>
+ <div class="kdi"><img id="kdimg" src="" alt=""></div>
+ <span class="kdt">Incluído no app</span>
+ <h4 class="kdn" id="kdn"></h4>
+ <ul class="kdl" id="kdl"></ul>
+ <div class="kdf"><div class="kdp">Tudo no app Preço de Festa por <b>R$ 29,90</b></div><a class="ofbtn" href="#" data-plan><i class="brilho"></i>Quero o meu app <span>→</span></a><button type="button" class="kdv" id="kdv">← Ver os outros itens</button></div>
+</div></div>
 
 <section id="telas" class="night">
  <div class="wrap">
@@ -479,7 +521,7 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),brl0=v=
 $('#p-preco').textContent=PG.preco;$('#p-bar').textContent=PG.preco;
 const QS=new URLSearchParams(location.search),NM=(QS.get('n')||'').replace(/[^A-Za-zÀ-ÿ' -]/g,'').slice(0,30);if(NM){$('#hn').textContent=NM+', '}else{$('#hh').innerHTML='Seu próximo orçamento sai em <em class="s">um minuto</em>.'}
 const ck=()=>{if(!PG.link)return'';const u=new URL(PG.link);for(const[k,v]of QS)if(/^utm_|^src$|^fbclid$/.test(k))u.searchParams.set(k,v);return u.toString()};
-$$('[data-plan]').forEach(a=>{const l=ck();if(l){a.href=l;a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();alertBox('O link do checkout ainda não foi colocado nesta página.')})});
+$$('[data-plan]').forEach(a=>{const l=ck();if(l){a.href=l}else a.addEventListener('click',e=>{e.preventDefault();alertBox('O link do checkout ainda não foi colocado nesta página.')})});
 function alertBox(m){const n=$('#notif');$('#nt').textContent='Aviso';$('#ns').textContent=m;n.classList.add('on');setTimeout(()=>n.classList.remove('on'),3200)}
 
 /* reveal */
@@ -504,7 +546,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 })();
 
 /* barra fixa */
-document.querySelectorAll('.ofi').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ofi').forEach(x=>x.classList.toggle('on',x===b));const d=$('#ofdet');d.textContent=b.dataset.d;d.classList.add('on')}));
+const KD={
+ voz:{n:'Orçamento falando',img:'voz',l:['<b>Fale o pedido</b> como se mandasse um áudio no zap: cliente, tema, data, kit e balões','O app <b>entende e monta tudo</b> sozinho, e você pode corrigir o que quiser','Também dá para <b>digitar</b>, se preferir']},
+ preco:{n:'Preço certo',img:'preco',l:['<b>Frete, montagem, desgaste das peças, balões e a sua hora</b> entram sozinhos na conta','Mostra <b>quanto fica no seu bolso</b> antes de mandar','Avisa quando o preço está <b>abaixo do custo</b>']},
+ cliente:{n:'Link pra cliente',img:'cliente',l:['A cliente recebe <b>um link bonito</b> com a sua logo, no WhatsApp','Ela compara <b>3 pacotes</b>, marca os adicionais e <b>aprova com um toque</b>','Já aparece o <b>Pix do sinal</b> para ela reservar a data']},
+ agenda:{n:'Agenda das peças',img:'agenda',l:['Cada festa <b>reserva as peças</b> nas datas de saída e devolução','Avisa quando a <b>mesma peça está em duas festas</b>','Monta o <b>roteiro do dia</b> e a arte das <b>datas livres</b>']},
+ baloes:{n:'Calculadora de balões',img:'baloes',l:['Diga o tamanho do <b>arco, da coluna ou do painel</b>','O app diz <b>quantos balões de cada tamanho</b> e quantos pacotes comprar','O custo dos balões <b>entra direto no orçamento</b>']},
+ regiao:{n:'Preço da região',img:'regiao',l:['Pesquisa de <b>preços anunciados</b> de pegue e monte, mini festa e arco','Separado <b>por região</b> do Brasil, já no seu estado','Cada orçamento mostra se você está <b>abaixo, dentro ou acima</b>']},
+ aviso:{n:'Aviso da cliente',img:'aprovou',l:['Você fica sabendo <b>quando a cliente abre</b> o orçamento','E recebe o aviso <b>na hora que ela aprova</b>','Mostra quem <b>viu e não respondeu</b>, para você lembrar na hora certa']},
+ termo:{n:'Termo de reserva',img:'doc',l:['<b>Termo de reserva pronto</b> com as suas regras','Sinal, data, <b>devolução e peças</b> tudo escrito','Sai com a <b>sua logo</b>, em PDF, para mandar no WhatsApp']},
+ vitrine:{n:'Vitrine online',img:'vitrine',l:['Um link com os seus <b>kits e o preço "a partir de"</b>','<b>Fotos das festas</b> que você já fez e as <b>datas livres</b>','Para pôr na <b>bio do Instagram</b> e mandar para quem pergunta']}};
+const kd=$('#kd');let kdLast=null;
+function kdOpen(k){const d=KD[k];if(!d)return;$('#kdimg').src='imgp/'+d.img+'.jpg';$('#kdimg').alt=d.n;$('#kdn').textContent=d.n;$('#kdl').innerHTML=d.l.map(x=>'<li><span>'+x+'</span></li>').join('');kd.classList.add('on');document.body.style.overflow='hidden';kdLast=k}
+function kdClose(){kd.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.ofi').forEach(b=>b.addEventListener('click',()=>kdOpen(b.dataset.k)));
+{const ob=document.querySelector('.ofc .ofbtn');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ob.classList.add('vis');io.disconnect()}}),{threshold:.6});io.observe(ob)}else ob.classList.add('vis')}
+$('#kdx').onclick=kdClose;$('#kdv').onclick=kdClose;kd.addEventListener('click',e=>{if(e.target===kd)kdClose()});addEventListener('keydown',e=>{if(e.key==='Escape')kdClose()});
 const bar=$('#bar');const barUp=()=>{const vis=[...document.querySelectorAll('[data-plan],.hero .cta a,.hero .cta button')].some(e=>{if(e.closest('#bar'))return false;const r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-90&&r.bottom>60});bar.classList.toggle('on',scrollY>300&&!vis)};addEventListener('scroll',barUp,{passive:true});addEventListener('resize',barUp);
 /* por dentro do app: chamadas sobre as telas (x,y = ponto na tela do app, de 0 a 1) */
 const AS=[
@@ -536,5 +593,61 @@ $('#acp').addEventListener('click',()=>acGo(-1));$('#acn').addEventListener('cli
 /* prova social */
 $('#frames').innerHTML=(PG.depoimentos.length?PG.depoimentos.map(s=>`<div class="frame"><img loading="lazy" src="${s}" alt="Print de decoradora usando o app"></div>`):[1,2,3].map(n=>`<div class="frame">Print real ${n}<br>de decoradora<br>(coloque aqui)</div>`)).join('');
 </script>
+
+    <!-- Tela "Ambiente 100% seguro" antes do checkout -->
+    <style>
+      #secGo{position:fixed;inset:0;z-index:99999;background:#0F6B4A;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;display:none;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .2s ease}
+      #secGo.on{display:flex}#secGo.vis{opacity:1}
+      #secGo .sp{position:relative;width:112px;height:112px;margin-bottom:30px}
+      #secGo .sp svg.r{position:absolute;inset:0}
+      #secGo .r1{animation:secR 1.1s linear infinite}#secGo .r2{animation:secR 1.4s linear infinite reverse}
+      @keyframes secR{to{transform:rotate(360deg)}}
+      #secGo .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+      #secGo h2{margin:0;font-size:clamp(21px,6.8vw,26px);font-weight:700;letter-spacing:-.025em;text-align:center;color:#fff}
+      #secGo .s{margin-top:8px;font-size:14.5px;color:#E3F6EC}
+      #secGo .c{margin-top:38px;width:100%;max-width:360px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-sizing:border-box}
+      #secGo .b{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center}
+      #secGo .c strong{display:block;font-size:14.5px;font-weight:600}
+      #secGo .c p{margin:3px 0 0;font-size:13px;line-height:1.4;color:#E3F6EC}
+      #secGo .f{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:7px;font-size:11.5px;color:#CBE9DA}
+      #secGo .bar{margin-top:18px;width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+      #secGo .bar i{display:block;height:100%;width:0;background:#7CF0BF;border-radius:4px}
+      #secGo.vis .bar i{animation:secBar 2s forwards}
+      @keyframes secBar{0%{width:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}14%{width:52%;animation-timing-function:linear}100%{width:100%}}
+      @media (max-height:600px){#secGo{padding:0 22px}#secGo .c{margin-top:24px}#secGo .sp{margin-bottom:20px}#secGo .f{bottom:18px}}
+    </style>
+    <div id="secGo" aria-live="polite">
+      <div class="sp">
+        <svg class="r r1" viewBox="0 0 112 112"><circle cx="56" cy="56" r="53" fill="none" stroke="#7CF0BF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="95 238"/></svg>
+        <svg class="r r2" viewBox="0 0 112 112"><circle cx="56" cy="56" r="44" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="70 207" transform="rotate(190 56 56)"/></svg>
+        <div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.6" r="1.1" fill="#fff" stroke="none"/></svg></div>
+      </div>
+      <h2>Ambiente 100% seguro</h2>
+      <div class="s">Levando você ao pagamento…</div>
+      <div class="bar"><i></i></div>
+      <div class="c">
+        <div class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CF0BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><strong>Seus dados 100% protegidos</strong><p>Protegidos pela Lei Geral de Proteção de Dados (LGPD).</p></div>
+      </div>
+      <div class="f"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#CBE9DA" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Ambiente protegido com criptografia SSL</div>
+    </div>
+    <script>
+      (function(){
+        var ov=document.getElementById('secGo'),going=false;
+        window.secGo=function(url){
+          if(going)return;going=true;
+          try{window.clarity&&window.clarity('event','tela_segura');}catch(err){}
+          ov.classList.add('on');void ov.offsetWidth;ov.classList.add('vis');
+          setTimeout(function(){window.location.href=url;},2000);
+        };
+        document.addEventListener('click',function(e){
+          if(e.defaultPrevented)return;
+          var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"], a[href*="pay.wiapy.com"]');
+          if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+          e.preventDefault();window.secGo(a.href);
+        });
+        window.addEventListener('pageshow',function(){going=false;ov.classList.remove('vis','on');});
+      })();
+    </script>
 </body>
 </html>

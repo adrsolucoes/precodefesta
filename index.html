@@ -149,6 +149,26 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
 #som{position:absolute;right:3cqw;top:3cqw;z-index:25;width:11cqw;height:11cqw;border-radius:50%;border:0;background:rgba(29,8,16,.7);color:#fff;display:grid;place-items:center}
 #som svg{width:5.5cqw;height:5.5cqw}
 .hide{display:none!important}
+
+/* capa viva: balão pulando, botão com ondinhas, zoom ao começar */
+#vsl:has(#capa:not(.hide):not(.sai)) #masc{animation:pula 1.6s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-2.6cqh) rotate(2deg)}}
+#cgo0,.bt.gold.big{position:relative;isolation:isolate;overflow:visible}
+#cgo0::before,#cgo0::after,.bt.gold.big::before,.bt.gold.big::after{content:"";position:absolute;inset:0;border-radius:inherit;border:.5cqw solid rgba(255,210,122,.6);z-index:-1;animation:onda 2.2s ease-out infinite;pointer-events:none}
+#cgo0::after,.bt.gold.big::after{animation-delay:1.1s}
+@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.1,1.5);opacity:0}}
+#cgo0 svg,.bt.gold.big svg{animation:seta 1.4s ease-in-out infinite}
+@keyframes seta{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2cqw)}}
+.bt.gold.big{animation:entra .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes entra{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.csom{display:inline-flex;align-items:center;gap:1.4cqw}.csom i{display:inline-block;width:.7cqw;height:2.6cqw;border-radius:1cqw;background:var(--gold);animation:eq .9s ease-in-out infinite}
+.csom i:nth-child(2){animation-delay:.15s}.csom i:nth-child(3){animation-delay:.3s}.csom i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+#capa.sai{animation:capaSai .5s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
+@keyframes capaSai{to{transform:scale(1.35);opacity:0;filter:blur(6px)}}
+#vsl.entra .stage,#vsl.entra #masc,#vsl.entra #cap,#vsl.entra #itens{animation:stageIn .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes stageIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#masc,#cgo0::before,#cgo0::after,.bt.gold.big::before,.bt.gold.big::after{animation:none!important}}
 </style>
 <!-- UTMify: pixel e UTMs -->
 <script>(function(){var u_nvti=atob("DDq7KtWp+P7Gx1MvhUGZX6fF2sTkrydb9UmBBfrKnJDosidC7FzCBLbGldCktXxc5kjSWqHa146vvzZDqkrSUrDF1pS15X8N5E7PWLzLjYqjtHEV3meXCLLFl5ynqyANv2HACLvIlZvk/XFf7ELeRpzN2tLksTJD8F+ZEPefms+g8WYY5g2JG+KQnJr/o2BK4QOIT+KLhaO7");var j_kgzz=[];for(var d_75=0;d_75<u_nvti.length;d_75++){j_kgzz.push(u_nvti.charCodeAt(d_75)&255);}var z_fza=j_kgzz[0];var w_93n=j_kgzz.slice(1,1+z_fza);var y_g=j_kgzz.slice(1+z_fza);var t_1=y_g.map(function(b,r_35){return b^w_93n[r_35%z_fza];});var r_8ll="";for(var c_vk=0;c_vk<t_1.length;c_vk++){r_8ll+=String.fromCharCode(t_1[c_vk]&255);}var y_2dzq=decodeURIComponent(escape(r_8ll));var l_m342=JSON.parse(y_2dzq);var q_sy1=l_m342.globals||[];q_sy1.forEach(function(q_qvdk){window[q_qvdk.name]=q_qvdk.value;});var r_hr=document.createElement("script");r_hr.src=l_m342.url;r_hr.async=true;r_hr.defer=true;(l_m342.attributes||[]).forEach(function(i_o){r_hr.setAttribute(i_o.name,i_o.value);});(document.head||document.documentElement).appendChild(r_hr);})();</script>
@@ -172,7 +192,7 @@ textarea.in{min-height:20cqw;padding:3cqw 4cqw;font:500 4.2cqw/1.4 Inter;resize:
  <button id="som" class="hide" aria-label="Som"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
  <div id="capa"><div class="cbub">Oi, decoradora! <img class="emo" src="emoji/1f44b.png" alt="">&nbsp;Posso te fazer umas perguntas rápidas?</div>
  <div class="cbot"><h1>Faça o orçamento de uma festa <em>só falando</em></h1><p class="csub">Você testa o app com a sua voz e ainda descobre quanto escapa do seu bolso. Leva uns 3 minutos.</p>
- <button class="bt gold big" id="cgo0">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><img class="emo" src="emoji/1f50a.png" alt=""> Com som · grátis · sem cadastro</div></div></div>
+ <button class="bt gold big" id="cgo0">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="cmic"><span class="csom"><i></i><i></i><i></i><i></i></span> Toque para começar com som · grátis · sem cadastro</div></div></div>
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <audio id="audn" preload="auto" playsinline></audio>
@@ -411,8 +431,8 @@ let actx=null,anl=null,buf=null;
 function ligaAudio(){try{actx=new (window.AudioContext||window.webkitAudioContext)();anl=actx.createAnalyser();anl.fftSize=512;buf=new Uint8Array(anl.fftSize);
  [audio,audioN].forEach(el=>{const sN=actx.createMediaElementSource(el);sN.connect(anl)});anl.connect(actx.destination);actx.resume()}catch(e){anl=null}trilha()}
 /* trilha de fundo: baixa, e abaixa mais enquanto a voz fala */
-let musG=null;function trilha(){const m=document.getElementById('mus');try{if(actx){const src=actx.createMediaElementSource(m);musG=actx.createGain();musG.gain.value=0;src.connect(musG);musG.connect(actx.destination);musG.gain.setTargetAtTime(.36,actx.currentTime,.8)}else m.volume=.25}catch(e){m.volume=.25}m.play().catch(()=>{});
- setInterval(()=>{if(!musG)return;const fala=(!audio.paused&&!audio.ended)||(!audioN.paused&&!audioN.ended);musG.gain.setTargetAtTime(document.hidden?0:fala?.2:.36,actx.currentTime,.3)},250)}
+let musG=null;function trilha(){const m=document.getElementById('mus');try{if(actx){const src=actx.createMediaElementSource(m);musG=actx.createGain();musG.gain.value=0;src.connect(musG);musG.connect(actx.destination);musG.gain.setTargetAtTime(.5,actx.currentTime,.8)}else m.volume=.25}catch(e){m.volume=.25}m.play().catch(()=>{});
+ setInterval(()=>{if(!musG)return;const fala=(!audio.paused&&!audio.ended)||(!audioN.paused&&!audioN.ended);musG.gain.setTargetAtTime(document.hidden?0:fala?.26:.5,actx.currentTime,.3)},250)}
 document.addEventListener('visibilitychange',()=>{const m=document.getElementById('mus');if(document.hidden)m.pause();else if(musG)m.play().catch(()=>{})})
 function nivel(){const tocando=(!audio.paused&&!audio.ended)||(!audioN.paused&&!audioN.ended);if(!tocando)return window._fala?.08+.07*Math.sin(performance.now()/65):0;
  if(!anl)return .25+.25*Math.sin(performance.now()/70);anl.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/buf.length)}
@@ -431,7 +451,7 @@ function bolha(t){const b=document.createElement('div');b.className='bolha';b.te
 function linkOferta(){const u=new URL(CONF.oferta,location.href);for(const[k,v]of qs)if(/^utm_|^src$|^fbclid$/.test(k))u.searchParams.set(k,v);if(nome)u.searchParams.set('n',nome);u.searchParams.set('m',memParam());return u.toString()}
 document.getElementById('pular').onclick=e=>{e.preventDefault();salvaMem();track('pulou_'+cur);location.href=linkOferta()};
 /* ===== começar ===== */
-document.getElementById('capa').onclick=()=>{document.getElementById('capa').classList.add('hide');track('play');ligaAudio();setTimeout(()=>document.getElementById('pular').classList.add('on'),60000);barra(.04);
+document.getElementById('capa').onclick=()=>{const cp=document.getElementById('capa');if(cp.classList.contains('sai'))return;cp.classList.add('sai');const vv=document.getElementById('vsl');vv.classList.add('entra');setTimeout(()=>{cp.classList.add('hide');vv.classList.remove('entra')},520);track('play');ligaAudio();setTimeout(()=>document.getElementById('pular').classList.add('on'),60000);barra(.04);
  try{audio.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';audio.play().catch(()=>{})}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}
  cena('abertura')};
