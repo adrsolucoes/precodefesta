@@ -327,8 +327,8 @@ footer{padding:36px 0 30px;color:var(--mut);font-size:13.5px;text-align:center}
 .kdc{position:relative;width:100%;max-width:380px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border:2px solid #13A85F;border-radius:24px;padding:14px 16px 12px;text-align:center;transform:translateY(14px) scale(.98);transition:transform .2s}
 .kd.on .kdc{transform:none}
 .kdx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer;z-index:2}
-.kdi{width:150px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(60,10,30,.5);background:#f4eef1}
-.kdi img{display:block;width:100%;height:auto;aspect-ratio:600/700;object-fit:cover;object-position:top;max-width:none}
+.kdi{width:205px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(60,10,30,.5);background:#f4eef1}
+.kdi img{display:block;width:100%;height:auto;aspect-ratio:588/768;object-fit:cover;max-width:none}
 .kdt{display:inline-block;margin:12px 0 4px;background:#E6F7EE;color:#0E7A45;font:700 12px Inter;padding:4px 10px;border-radius:99px}
 .kdn{font:700 20px Sora;letter-spacing:-.02em;margin:2px 0 8px;color:var(--ink)}
 .kdl{list-style:none;padding:0;margin:0 0 6px;text-align:left;display:grid;gap:8px;font-size:14px;line-height:1.4;color:#3d2a31}
@@ -557,7 +557,7 @@ const KD={
  termo:{n:'Termo de reserva',img:'doc',l:['<b>Termo de reserva pronto</b> com as suas regras','Sinal, data, <b>devolução e peças</b> tudo escrito','Sai com a <b>sua logo</b>, em PDF, para mandar no WhatsApp']},
  vitrine:{n:'Vitrine online',img:'vitrine',l:['Um link com os seus <b>kits e o preço "a partir de"</b>','<b>Fotos das festas</b> que você já fez e as <b>datas livres</b>','Para pôr na <b>bio do Instagram</b> e mandar para quem pergunta']}};
 const kd=$('#kd');let kdLast=null;
-function kdOpen(k){const d=KD[k];if(!d)return;$('#kdimg').src='imgp/'+d.img+'.jpg';$('#kdimg').alt=d.n;$('#kdn').textContent=d.n;$('#kdl').innerHTML=d.l.map(x=>'<li><span>'+x+'</span></li>').join('');kd.classList.add('on');document.body.style.overflow='hidden';kdLast=k}
+function kdOpen(k){const d=KD[k];if(!d)return;$('#kdimg').src='imgp/kd_'+k+'.jpg';$('#kdimg').alt=d.n;$('#kdn').textContent=d.n;$('#kdl').innerHTML=d.l.map(x=>'<li><span>'+x+'</span></li>').join('');kd.classList.add('on');document.body.style.overflow='hidden';kdLast=k}
 function kdClose(){kd.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('.ofi').forEach(b=>b.addEventListener('click',()=>kdOpen(b.dataset.k)));
 {const ob=document.querySelector('.ofc .ofbtn');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ob.classList.add('vis');io.disconnect()}}),{threshold:.6});io.observe(ob)}else ob.classList.add('vis')}
